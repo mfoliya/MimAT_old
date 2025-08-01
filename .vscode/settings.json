@@ -1,0 +1,10 @@
+{
+  "python.pythonPath": "venv/bin/python",
+  "terminal.integrated.defaultProfile.linux": "bash (login)",
+  "terminal.integrated.profiles.linux": {
+    "bash (login)": {
+      "path": "/bin/bash",
+      "args": ["--login", "-i", "-c", "cd ~/MimAT && source venv/bin/activate && exec bash"]
+    }
+  }
+}
