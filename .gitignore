@@ -1,1 +1,23 @@
+# 🐍 Python
 venv/
+__pycache__/
+*.pyc
+
+# ⚙️ VSCode
+.vscode/
+
+# 🧪 تست و لاگ
+*.log
+
+# 📦 پیکربندی و دیتای محلی
+*.db
+*.sqlite3
+*.session
+
+# 📂 فولدرهای دیتای خام
+data/raw_messages/
+data/token_analysis/
+data/state/
+
+# 🧾 Mac
+.DS_Store
