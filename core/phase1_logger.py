@@ -1,5 +1,68 @@
-"""
-لاگ‌گیری ساختارمند روزانه
-"""
+# core/phase1_logger.py
+# ثبت لاگ پیام‌های دریافتی و وضعیت روزانه واچ‌لیست
 
-# TODO: پیاده‌سازی
+import os
+import json
+import csv
+from datetime import datetime
+from core.state_manager import load_state
+
+# مسیر فایل‌ها
+JSONL_LOG_PATH = "logs/message_log.jsonl"
+CSV_LOG_PATH = "logs/daily_status_log.csv"
+
+# اطمینان از وجود پوشه لاگ
+os.makedirs(os.path.dirname(JSONL_LOG_PATH), exist_ok=True)
+os.makedirs(os.path.dirname(CSV_LOG_PATH), exist_ok=True)
+
+# -------------------------------
+# 📝 ثبت پیام در لاگ message_log.jsonl (ساختار کامل)
+def log_message(entry: dict):
+    """
+    entry = {
+        "msg_id": int,
+        "msg_type": str,
+        "event_type": str,
+        "timestamp": str (ISO),
+        "token_name": str or None,
+        "summary": str or None,
+        "has_contract": bool,
+        "gmgn_link": str or None
+    }
+    """
+    with open(JSONL_LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    print(f"📝 لاگ ثبت شد: {entry.get('msg_id')} / {entry.get('msg_type')}")
+
+# -------------------------------
+# 📊 ثبت وضعیت روزانه واچ‌لیست
+CSV_HEADERS = ["date", "status", "received_at"]
+
+def init_daily_log_file():
+    if not os.path.exists(CSV_LOG_PATH):
+        with open(CSV_LOG_PATH, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(CSV_HEADERS)
+
+def log_daily_status():
+    init_daily_log_file()
+    state = load_state()
+    status_info = state.get("expected_watchlist_window", {})
+    latest = state.get("latest_watchlist") or {}
+
+    row = [
+        datetime.now().strftime("%Y-%m-%d"),
+        status_info.get("status", "unknown"),
+        latest.get("received_at", "-")
+    ]
+
+    with open(CSV_LOG_PATH, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(row)
+
+    print(f"📆 وضعیت روزانه واچ‌لیست ثبت شد: {row}")
+
+# -------------------------------
+# تست دستی اجرای وضعیت روزانه
+if __name__ == "__main__":
+    log_daily_status()
