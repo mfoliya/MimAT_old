@@ -1,0 +1,27 @@
+{
+  "date": "1403-05-12",
+  "network": "Solana",
+  "tokens": [
+    {
+      "name": "ZORO",
+      "status": "green",
+      "flags": [
+        "🚀",
+        "🔒"
+      ]
+    },
+    {
+      "name": "PEPI",
+      "status": "yellow",
+      "flags": [
+        "👀"
+      ]
+    },
+    {
+      "name": "KORI",
+      "status": "green",
+      "flags": []
+    }
+  ],
+  "winrate": "57%"
+}

@@ -1,0 +1,2415 @@
+
+📁 main.py
+-------------
+# نقطه شروع پروژه MimAT
+
+if __name__ == '__main__':
+    print('🚀 سیستم واچ‌لیست فعال است...')
+
+
+
+📁 core/state_manager.py
+---------------------------
+import os
+import json
+from datetime import datetime
+
+STATE_PATH = "data/state/db_state.json"
+os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
+
+def load_state():
+    if os.path.exists(STATE_PATH):
+        with open(STATE_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    else:
+        return get_default_state()
+
+def get_default_state():
+    return {
+        "latest_watchlist": None,
+        "expected_watchlist_window": {
+            "start": "23:30",
+            "end": "00:15",
+            "status": "waiting"  # waiting / received / missed
+        }
+    }
+
+def save_state(state):
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+def ensure_expected_watchlist_window(state):
+    if "expected_watchlist_window" not in state:
+        state["expected_watchlist_window"] = {
+            "start": "23:30",
+            "end": "00:15",
+            "status": "waiting"
+        }
+
+def mark_watchlist_received(timestamp: str):
+    state = load_state()
+    ensure_expected_watchlist_window(state)
+
+    state["latest_watchlist"] = {
+        "received_at": timestamp,
+        "status": "received"
+    }
+    state["expected_watchlist_window"]["status"] = "received"
+    save_state(state)
+
+def mark_watchlist_missed():
+    state = load_state()
+    ensure_expected_watchlist_window(state)
+
+    state["expected_watchlist_window"]["status"] = "missed"
+    save_state(state)
+
+# تست سریع در اجرای مستقیم
+if __name__ == "__main__":
+    print("🔄 وضعیت فعلی:", load_state())
+    mark_watchlist_received(datetime.now().strftime("%Y-%m-%d %H:%M"))
+    print("✅ واچ‌لیست دریافت شد و وضعیت ذخیره شد.")
+
+
+
+📁 core/phase1_logger.py
+---------------------------
+# core/phase1_logger.py
+# ثبت لاگ پیام‌های دریافتی و وضعیت روزانه واچ‌لیست
+
+import os
+import json
+import csv
+from datetime import datetime
+from core.state_manager import load_state
+
+# مسیر فایل‌ها
+JSONL_LOG_PATH = "logs/message_log.jsonl"
+CSV_LOG_PATH = "logs/daily_status_log.csv"
+
+# اطمینان از وجود پوشه لاگ
+os.makedirs(os.path.dirname(JSONL_LOG_PATH), exist_ok=True)
+os.makedirs(os.path.dirname(CSV_LOG_PATH), exist_ok=True)
+
+# -------------------------------
+# 📝 ثبت پیام در لاگ message_log.jsonl (ساختار کامل)
+def log_message(entry: dict):
+    """
+    entry = {
+        "msg_id": int,
+        "msg_type": str,
+        "event_type": str,
+        "timestamp": str (ISO),
+        "token_name": str or None,
+        "summary": str or None,
+        "has_contract": bool,
+        "gmgn_link": str or None
+    }
+    """
+    with open(JSONL_LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    print(f"📝 لاگ ثبت شد: {entry.get('msg_id')} / {entry.get('msg_type')}")
+
+# -------------------------------
+# 📊 ثبت وضعیت روزانه واچ‌لیست
+CSV_HEADERS = ["date", "status", "received_at"]
+
+def init_daily_log_file():
+    if not os.path.exists(CSV_LOG_PATH):
+        with open(CSV_LOG_PATH, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(CSV_HEADERS)
+
+def log_daily_status():
+    init_daily_log_file()
+    state = load_state()
+    status_info = state.get("expected_watchlist_window", {})
+    latest = state.get("latest_watchlist") or {}
+
+    row = [
+        datetime.now().strftime("%Y-%m-%d"),
+        status_info.get("status", "unknown"),
+        latest.get("received_at", "-")
+    ]
+
+    with open(CSV_LOG_PATH, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(row)
+
+    print(f"📆 وضعیت روزانه واچ‌لیست ثبت شد: {row}")
+
+# -------------------------------
+# تست دستی اجرای وضعیت روزانه
+if __name__ == "__main__":
+    log_daily_status()
+
+
+
+📁 core/log_register.py
+--------------------------
+# core/log_register.py
+
+import csv
+import os
+from datetime import datetime
+
+LOG_PATH = "logs/messages_log.csv"
+
+# اگر فایل وجود ندارد، هدر را بنویس
+if not os.path.exists(LOG_PATH):
+    with open(LOG_PATH, mode="w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "timestamp",
+            "message_id",
+            "event_type",
+            "classification",
+            "summary"
+        ])
+
+# تابع ثبت لاگ
+def register_log(message_id, event_type, classification, summary=""):
+    with open(LOG_PATH, mode="a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            datetime.utcnow().isoformat(),
+            message_id,
+            event_type,
+            classification,
+            summary.strip().replace("\n", " ")[:200]  # فقط ۲۰۰ کاراکتر اول
+        ])
+    print(f"📝 لاگ ثبت شد: {message_id} / {classification}")
+
+
+
+📁 core/doc_writer.py
+------------------------
+# core/doc_writer.py
+# اضافه‌کردن گزارش وضعیت زنده به انتهای PHASE1_SUMMARY.md بدون حذف قبلی
+
+import os
+import json
+from datetime import datetime
+from core.state_manager import load_state
+
+SUMMARY_PATH = "docs/PHASE1_SUMMARY.md"
+LOG_PATH = "logs/messages_log.csv"
+WATCHLIST_DIR = "data/watchlists"
+ANALYSIS_DIR = "data/token_analysis"
+
+def count_processed_messages():
+    if not os.path.exists(LOG_PATH):
+        return 0
+    with open(LOG_PATH, "r", encoding="utf-8") as f:
+        return sum(1 for line in f) - 1  # منهای header
+
+def latest_watchlist_file():
+    if not os.path.exists(WATCHLIST_DIR):
+        return "-"
+    files = [f for f in os.listdir(WATCHLIST_DIR) if f.endswith(".json")]
+    return max(files) if files else "-"
+
+def count_analysis_files():
+    if not os.path.exists(ANALYSIS_DIR):
+        return 0
+    return len([f for f in os.listdir(ANALYSIS_DIR) if f.endswith(".json")])
+
+def build_status_section():
+    state = load_state()
+    count_msgs = count_processed_messages()
+    latest_watchlist = latest_watchlist_file()
+    analysis_count = count_analysis_files()
+    latest_status = state.get("expected_watchlist_window", {}).get("status", "unknown")
+    received_at = state.get("latest_watchlist", {}).get("received_at", "-")
+
+    section = f"""## 📊 وضعیت سیستم – {datetime.now().strftime('%Y-%m-%d %H:%M')}
+
+- پیام‌های پردازش‌شده: **{count_msgs}**
+- آخرین واچ‌لیست دریافت‌شده: **{latest_watchlist}**
+- تعداد تحلیل‌های ذخیره‌شده: **{analysis_count}**
+- وضعیت واچ‌لیست امروز: **{latest_status}**
+- زمان دریافت: **{received_at}**
+
+"""
+    return section
+
+def write_summary():
+    section = build_status_section()
+    
+    if os.path.exists(SUMMARY_PATH):
+        with open(SUMMARY_PATH, "r", encoding="utf-8") as f:
+            original = f.read().strip()
+    else:
+        original = "# 📘 مستند فاز ۱\n\n"
+
+    final = original + "\n\n---\n\n" + section
+
+    with open(SUMMARY_PATH, "w", encoding="utf-8") as f:
+        f.write(final)
+
+    print("📘 فایل PHASE1_SUMMARY.md با موفقیت بروزرسانی شد و محتوا حفظ گردید.")
+
+if __name__ == "__main__":
+    write_summary()
+
+
+
+📁 core/reaction_engine.py
+-----------------------------
+# core/reaction_engine.py
+# تصمیم‌گیری و واکنش به پیام‌ها براساس نوع، استخراج خلاصه و ارسال به گروه
+
+import re
+import logging
+from datetime import datetime
+from utils.message_classifier import classify_message_type
+from utils.extract_summary import extract_summary
+from utils.irrelevant_filter import is_irrelevant_message
+from utils.analysis_store import save_token_analysis
+from core.phase1_logger import log_message
+from bots.message_sender_bot import send_message  # نسخه async
+
+logger = logging.getLogger(__name__)
+
+def extract_contract_address(text):
+    match = re.search(r'(?:آدرس کانترکت|کانترکت):\s*`?([A-Za-z0-9]{25,})`?', text)
+    return match.group(1) if match else None
+
+def extract_token_name(text):
+    match = re.search(r"#([A-Za-z0-9_]{2,20})", text)
+    return match.group(1).upper() if match else None
+
+async def handle_message(message, pinned_msg_id=None, event_type="new"):
+    try:
+        text = message.message or ""
+        msg_id = message.id
+
+        # ⏳ فیلتر پیام‌های بی‌ربط
+        if is_irrelevant_message(text):
+            logger.info(f"⏭ پیام بی‌ربط نادیده گرفته شد: {msg_id}")
+            return
+
+        msg_type = classify_message_type(text)
+        summary = extract_summary(text)
+        contract = extract_contract_address(text)
+        token_name = extract_token_name(text)
+        gmgn_url = f"https://gmgn.ai/sol/token/rGXSM6Ug_{contract}" if contract else None
+
+        # 🧠 ذخیره تحلیل اگر پیام از نوع تحلیل توکن بود
+        if msg_type == "token_analysis" and token_name:
+            save_token_analysis(token_name, text, msg_id=msg_id, event_type=event_type)
+
+        # فقط پیام‌های قابل‌توجه ارسال شوند
+        if msg_type in ["watchlist", "token_analysis", "signal"]:
+            lines = [
+                f"📨 پیام {event_type} دریافت شد",
+                f"🆔 ID: {msg_id}",
+                f"🔎 نوع: {msg_type}",
+                "",
+                f"✏️ خلاصه:\n{summary}" if summary else "✏️ خلاصه‌ای موجود نیست"
+            ]
+
+            if contract:
+                lines.append(f"\n📌 [معامله در GMGN (کلیک و مشاهده)]({gmgn_url})")
+
+            full_msg = "\n".join(lines)
+            await send_message(full_msg, reply_to_id=pinned_msg_id)
+
+        # ساخت لاگ ساخت‌یافته
+        log_entry = {
+            "msg_id": msg_id,
+            "msg_type": msg_type,
+            "event_type": event_type,
+            "timestamp": datetime.utcnow().isoformat(),
+            "token_name": token_name,
+            "summary": summary,
+            "has_contract": bool(contract),
+            "gmgn_link": gmgn_url
+        }
+
+        log_message(log_entry)
+
+    except Exception as e:
+        logger.error(f"❌ خطا در reaction_engine: {e}")
+
+
+
+📁 MimAT/main.py
+-------------------
+# نقطه شروع پروژه MimAT
+
+if __name__ == '__main__':
+    print('🚀 سیستم واچ‌لیست فعال است...')
+
+
+
+📁 MimAT/core/state_manager.py
+---------------------------------
+import os
+import json
+from datetime import datetime
+
+STATE_PATH = "data/state/db_state.json"
+os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
+
+def load_state():
+    if os.path.exists(STATE_PATH):
+        with open(STATE_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    else:
+        return get_default_state()
+
+def get_default_state():
+    return {
+        "latest_watchlist": None,
+        "expected_watchlist_window": {
+            "start": "23:30",
+            "end": "00:15",
+            "status": "waiting"  # waiting / received / missed
+        }
+    }
+
+def save_state(state):
+    with open(STATE_PATH, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=2)
+
+def ensure_expected_watchlist_window(state):
+    if "expected_watchlist_window" not in state:
+        state["expected_watchlist_window"] = {
+            "start": "23:30",
+            "end": "00:15",
+            "status": "waiting"
+        }
+
+def mark_watchlist_received(timestamp: str):
+    state = load_state()
+    ensure_expected_watchlist_window(state)
+
+    state["latest_watchlist"] = {
+        "received_at": timestamp,
+        "status": "received"
+    }
+    state["expected_watchlist_window"]["status"] = "received"
+    save_state(state)
+
+def mark_watchlist_missed():
+    state = load_state()
+    ensure_expected_watchlist_window(state)
+
+    state["expected_watchlist_window"]["status"] = "missed"
+    save_state(state)
+
+# تست سریع در اجرای مستقیم
+if __name__ == "__main__":
+    print("🔄 وضعیت فعلی:", load_state())
+    mark_watchlist_received(datetime.now().strftime("%Y-%m-%d %H:%M"))
+    print("✅ واچ‌لیست دریافت شد و وضعیت ذخیره شد.")
+
+
+
+📁 MimAT/core/phase1_logger.py
+---------------------------------
+# core/phase1_logger.py
+# ثبت لاگ پیام‌های دریافتی و وضعیت روزانه واچ‌لیست
+
+import os
+import json
+import csv
+from datetime import datetime
+from core.state_manager import load_state
+
+# مسیر فایل‌ها
+JSONL_LOG_PATH = "logs/message_log.jsonl"
+CSV_LOG_PATH = "logs/daily_status_log.csv"
+
+# اطمینان از وجود پوشه لاگ
+os.makedirs(os.path.dirname(JSONL_LOG_PATH), exist_ok=True)
+os.makedirs(os.path.dirname(CSV_LOG_PATH), exist_ok=True)
+
+# -------------------------------
+# 📝 ثبت پیام در لاگ message_log.jsonl (ساختار کامل)
+def log_message(entry: dict):
+    """
+    entry = {
+        "msg_id": int,
+        "msg_type": str,
+        "event_type": str,
+        "timestamp": str (ISO),
+        "token_name": str or None,
+        "summary": str or None,
+        "has_contract": bool,
+        "gmgn_link": str or None
+    }
+    """
+    with open(JSONL_LOG_PATH, "a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    print(f"📝 لاگ ثبت شد: {entry.get('msg_id')} / {entry.get('msg_type')}")
+
+# -------------------------------
+# 📊 ثبت وضعیت روزانه واچ‌لیست
+CSV_HEADERS = ["date", "status", "received_at"]
+
+def init_daily_log_file():
+    if not os.path.exists(CSV_LOG_PATH):
+        with open(CSV_LOG_PATH, "w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(CSV_HEADERS)
+
+def log_daily_status():
+    init_daily_log_file()
+    state = load_state()
+    status_info = state.get("expected_watchlist_window", {})
+    latest = state.get("latest_watchlist") or {}
+
+    row = [
+        datetime.now().strftime("%Y-%m-%d"),
+        status_info.get("status", "unknown"),
+        latest.get("received_at", "-")
+    ]
+
+    with open(CSV_LOG_PATH, "a", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(row)
+
+    print(f"📆 وضعیت روزانه واچ‌لیست ثبت شد: {row}")
+
+# -------------------------------
+# تست دستی اجرای وضعیت روزانه
+if __name__ == "__main__":
+    log_daily_status()
+
+
+
+📁 MimAT/core/log_register.py
+--------------------------------
+# core/log_register.py
+
+import csv
+import os
+from datetime import datetime
+
+LOG_PATH = "logs/messages_log.csv"
+
+# اگر فایل وجود ندارد، هدر را بنویس
+if not os.path.exists(LOG_PATH):
+    with open(LOG_PATH, mode="w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            "timestamp",
+            "message_id",
+            "event_type",
+            "classification",
+            "summary"
+        ])
+
+# تابع ثبت لاگ
+def register_log(message_id, event_type, classification, summary=""):
+    with open(LOG_PATH, mode="a", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([
+            datetime.utcnow().isoformat(),
+            message_id,
+            event_type,
+            classification,
+            summary.strip().replace("\n", " ")[:200]  # فقط ۲۰۰ کاراکتر اول
+        ])
+    print(f"📝 لاگ ثبت شد: {message_id} / {classification}")
+
+
+
+📁 MimAT/core/doc_writer.py
+------------------------------
+"""
+بروزرسانی مستندات فاز اول
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/core/reaction_engine.py
+-----------------------------------
+# core/reaction_engine.py
+# تصمیم‌گیری و واکنش به پیام‌ها براساس نوع، استخراج خلاصه و ارسال به گروه
+
+import re
+import logging
+from datetime import datetime
+from utils.message_classifier import classify_message_type
+from utils.extract_summary import extract_summary
+from core.phase1_logger import log_message
+from bots.message_sender_bot import send_message  # نسخه async
+
+logger = logging.getLogger(__name__)
+
+def extract_contract_address(text):
+    match = re.search(r'(?:آدرس کانترکت|کانترکت):\s*`?([A-Za-z0-9]{25,})`?', text)
+    return match.group(1) if match else None
+
+def extract_token_name(text):
+    match = re.search(r"#([A-Za-z0-9_]{2,20})", text)
+    return match.group(1).upper() if match else None
+
+async def handle_message(message, pinned_msg_id=None, event_type="new"):
+    try:
+        text = message.message or ""
+        msg_id = message.id
+        msg_type = classify_message_type(text)
+        summary = extract_summary(text)
+        contract = extract_contract_address(text)
+        token_name = extract_token_name(text)
+        gmgn_url = f"https://gmgn.ai/sol/token/rGXSM6Ug_{contract}" if contract else None
+
+        # فقط پیام‌های قابل‌توجه ارسال شوند
+        if msg_type in ["watchlist", "token_analysis", "signal"]:
+            lines = [
+                f"📨 پیام {event_type} دریافت شد",
+                f"🆔 ID: {msg_id}",
+                f"🔎 نوع: {msg_type}",
+                "",
+                f"✏️ خلاصه:\n{summary}" if summary else "✏️ خلاصه‌ای موجود نیست"
+            ]
+
+            if contract:
+                lines.append(f"\n📌 [معامله در GMGN (کلیک و مشاهده)]({gmgn_url})")
+
+            full_msg = "\n".join(lines)
+            await send_message(full_msg, reply_to_id=pinned_msg_id)
+
+        # ساخت لاگ ساخت‌یافته
+        log_entry = {
+            "msg_id": msg_id,
+            "msg_type": msg_type,
+            "event_type": event_type,
+            "timestamp": datetime.utcnow().isoformat(),
+            "token_name": token_name,
+            "summary": summary,
+            "has_contract": bool(contract),
+            "gmgn_link": gmgn_url
+        }
+
+        log_message(log_entry)
+
+    except Exception as e:
+        logger.error(f"❌ خطا در reaction_engine: {e}")
+
+
+
+📁 MimAT/scripts/file_backup.py
+----------------------------------
+"""
+پشتیبان‌گیری دوره‌ای از داده‌ها
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/scripts/watchlist_expectation_checker.py
+----------------------------------------------------
+# scripts/watchlist_expectation_checker.py
+
+import os
+from datetime import datetime
+from persiantools.jdatetime import JalaliDate
+from core.state_manager import mark_watchlist_missed, mark_watchlist_received
+
+WATCHLIST_DIR = "data/watchlists/"
+
+def get_today_jalali_filename():
+    today = JalaliDate.today()
+    return f"watchlist_{today.strftime('%Y-%m-%d')}.json"
+
+def main():
+    expected_file = get_today_jalali_filename()
+    full_path = os.path.join(WATCHLIST_DIR, expected_file)
+
+    if os.path.exists(full_path):
+        print(f"✅ واچ‌لیست امروز دریافت شده: {expected_file}")
+        mark_watchlist_received(datetime.now().strftime("%Y-%m-%d %H:%M"))
+    else:
+        print(f"⚠️ واچ‌لیست امروز یافت نشد: {expected_file}")
+        mark_watchlist_missed()
+
+if __name__ == "__main__":
+    main()
+
+
+📁 MimAT/scripts/forever_runner.py
+-------------------------------------
+"""
+اجرای دائمی و پایدار ماژول‌ها
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/scripts/create_session.py
+-------------------------------------
+from telethon.sync import TelegramClient
+import json
+
+with open("config/config.json") as f:
+    config = json.load(f)
+
+with TelegramClient(config["session_name"], config["api_id"], config["api_hash"]) as client:
+    print("✅ اتصال برقرار شد و session ساخته شد.")
+
+
+
+📁 MimAT/scripts/cleanup_old_files.py
+----------------------------------------
+"""
+حذف فایل‌های قدیمی و غیرضروری
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/utils/full_test_runner.py
+-------------------------------------
+"""
+اجرای تست کامل سیستم در گروه تستی
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/utils/extract_watchlist_structured.py
+-------------------------------------------------
+# utils/extract_watchlist_structured.py
+
+import re
+from datetime import datetime
+from persiantools.jdatetime import JalaliDate
+
+def extract_watchlist_structured(text: str) -> dict:
+    lines = text.strip().splitlines()
+    result = {
+        "date": None,
+        "network": None,
+        "tokens": [],
+        "winrate": None
+    }
+
+    # تاریخ
+    date_match = re.search(r"\((.+\d+\s+(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند))\)", text)
+    if date_match:
+        jalali_str = date_match.group(1).strip()
+        try:
+            parts = jalali_str.split()
+            if len(parts) >= 2:
+                day = int(parts[1])
+                month_map = {
+                    "فروردین": 1, "اردیبهشت": 2, "خرداد": 3,
+                    "تیر": 4, "مرداد": 5, "شهریور": 6,
+                    "مهر": 7, "آبان": 8, "آذر": 9,
+                    "دی": 10, "بهمن": 11, "اسفند": 12
+                }
+                month = month_map.get(parts[2], 1)
+                today = JalaliDate.today()
+                year = today.year
+                result["date"] = f"{year:04d}-{month:02d}-{day:02d}"
+        except:
+            pass
+
+    # شبکه
+    for line in lines:
+        if "شبکه" in line.lower():
+            result["network"] = line.replace("شبکه", "").replace("solana", "Solana").strip()
+
+    # توکن‌ها
+    for line in lines:
+        match = re.match(r"^[🟢🟡🔴]\s+#?([A-Za-z0-9_]+)\s*\(([^)]+)\)?\s*(.*)", line.strip())
+        if match:
+            symbol = match.group(1)
+            status = line[0]
+            status_map = {"🟢": "green", "🟡": "yellow", "🔴": "red"}
+            flags = match.group(2).split(" ") + match.group(3).split(" ")
+            flags = [f.strip() for f in flags if f.strip()]
+            result["tokens"].append({
+                "name": symbol,
+                "status": status_map.get(status, "unknown"),
+                "flags": flags
+            })
+
+    # WinRate
+    wr = re.search(r"winrate[:：]?\s*(\d+%)", text, re.IGNORECASE)
+    if wr:
+        result["winrate"] = wr.group(1)
+
+    return result
+
+
+
+📁 MimAT/utils/message_classifier.py
+---------------------------------------
+# utils/message_classifier.py
+
+import re
+
+def is_watchlist_performance_report(text: str, reply_to_pinned: bool = False) -> bool:
+    conditions_met = (
+        "فرصت‌های سودده" in text or
+        "24 ساعت اخیر" in text or
+        "total:" in text.lower() or
+        re.search(r"#\w+\s+\d+%", text) is not None
+    )
+    if conditions_met and reply_to_pinned:
+        return True
+    return False
+
+def classify_message(text):
+    text = text.lower()
+
+    # پیام واچ‌لیست اولیه
+    if "واچ‌لیست امروز" in text or "🔍 واچ‌لیست" in text:
+        return "watchlist"
+
+    # پیام سیگنال: شامل آدرس کانترکت + لینک خرید
+    if "آدرس کانترکت" in text and "gmgn" in text:
+        return "signal"
+
+    # پیام گزارش پامپ
+    if "قیمت اولیه" in text and "قیمت الان" in text:
+        return "pump_report"
+
+    # پیام تحلیل توکن (تحلیل دقیق با سطح ریسک، تغییرات قیمت، حجم، صرافی و ...)
+    if "سطح ریسک" in text and "📈" in text and "📊" in text:
+        return "token_analysis"
+
+    # پیام گزارش عملکرد واچ‌لیست (پیش از واچ‌لیست روز)
+    if is_watchlist_performance_report(text, reply_to_pinned=False):  # در engine مقدار واقعی می‌فرسته
+        return "watchlist_report"
+
+    return "unknown"
+
+# ⬇️ برای سازگاری با ایمپورت در فایل‌های دیگر
+def classify_message_type(text):
+    return classify_message(text)
+
+
+
+📁 MimAT/utils/version_tracker.py
+------------------------------------
+"""
+مقایسه نسخه‌های مختلف واچ‌لیست
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/utils/token_state_updater.py
+----------------------------------------
+"""
+به‌روزرسانی وضعیت توکن در state
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/utils/extract_summary.py
+------------------------------------
+# utils/extract_summary.py
+import re
+
+def extract_summary(text: str) -> str:
+    summary_lines = []
+
+    # سطح ریسک
+    risk_match = re.search(r"(🟢|🟡|🔴)\s*سطح ریسک.*", text)
+    if risk_match:
+        summary_lines.append(risk_match.group(0))
+
+    # نماد (با # یا Bold یا ایتالیک)
+    symbol_match = re.search(r"(#|[*_])([A-Za-z0-9]{2,20})", text)
+    if symbol_match:
+        summary_lines.append(f"▫️ نماد: {symbol_match.group(0)}")
+
+    # قیمت
+    price_match = re.search(r"(قیمت|🏷️ قیمت):?\s*[\d.]+", text)
+    if price_match:
+        summary_lines.append(price_match.group(0))
+
+    # لینک معامله در GMGN
+    if "gmgn" in text.lower():
+        summary_lines.append("📊 معامله در GMGN")
+
+    # در صورت نبود اطلاعات خاص
+    if not summary_lines:
+        return text.strip().splitlines()[0][:50]
+
+    return "\n".join(summary_lines)
+
+
+
+📁 MimAT/utils/duplicate_detector.py
+---------------------------------------
+# utils/duplicate_detector.py
+# بررسی اینکه آیا پیام قبلاً لاگ شده یا نه (برای جلوگیری از دوباره‌کاری)
+
+import csv
+import os
+
+LOG_PATH = "logs/messages_log.csv"
+
+def is_duplicate(message_id):
+    if not os.path.exists(LOG_PATH):
+        return False
+
+    try:
+        with open(LOG_PATH, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if row.get("message_id") == str(message_id):
+                    return True
+    except Exception as e:
+        print(f"❌ خطا در بررسی تکراری بودن پیام: {e}")
+    return False
+
+
+
+📁 MimAT/utils/irrelevant_filter.py
+--------------------------------------
+"""
+نادیده‌گیری پیام‌های بی‌ربط
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/utils/detect_watchlist_message.py
+---------------------------------------------
+# utils/detect_watchlist_message.py
+
+import re
+from datetime import datetime
+
+def normalize_text(text):
+    replacements = {
+        '“': '"', '”': '"',
+        '‘': "'", '’': "'",
+        '«': '"', '»': '"',
+    }
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+    return text
+
+def is_watchlist_message(text: str, msg_time: datetime = None) -> bool:
+    text = normalize_text(text)
+    joined_text = " ".join(text.strip().splitlines()).lower()
+
+    # معیار ۱: وجود واژه واچ‌لیست + تاریخ شمسی
+    if re.search(r"واچ[‌]؟لیست\s+امروز\s*\(.+\d+\s+(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)\)", joined_text):
+        return True
+
+    # معیار ۲: وجود خطوط نماد با ایموجی رنگی
+    token_lines = re.findall(r"^[🟢🟡🔴]\s+#?[A-Za-z0-9_]+.*$", text, re.MULTILINE)
+    if len(token_lines) >= 5:
+        return True
+
+    # معیار ۳: وجود عبارت WinRate یا درصدها
+    if "winrate" in joined_text or re.search(r"✅\d+%", joined_text):
+        return True
+
+    # معیار ۴: زمان ارسال (بین 22:00 تا 00:30)
+    if msg_time:
+        if msg_time.hour in [22, 23] or (msg_time.hour == 0 and msg_time.minute <= 30):
+            return True
+
+    return False
+
+
+
+📁 MimAT/utils/analysis_store.py
+-----------------------------------
+"""
+ذخیره تحلیل‌ها به‌صورت مجزا
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/utils/watchlist_diff_checker.py
+-------------------------------------------
+"""
+بررسی تغییرات روزانه واچ‌لیست
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/utils/watchlist_writer.py
+-------------------------------------
+# utils/watchlist_writer.py
+
+import os
+import json
+from datetime import datetime
+
+def save_watchlist(watchlist_data: dict, output_dir="data/watchlists") -> str:
+    """
+    ذخیره واچ‌لیست ساختاریافته در مسیر مشخص شده بر اساس تاریخ
+    """
+    date_str = watchlist_data.get("date")
+    if not date_str:
+        date_str = datetime.now().strftime("%Y-%m-%d")
+
+    os.makedirs(output_dir, exist_ok=True)
+    filename = f"watchlist_{date_str}.json"
+    filepath = os.path.join(output_dir, filename)
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(watchlist_data, f, ensure_ascii=False, indent=2)
+
+    return filepath
+
+# 🧪 تست ساده
+if __name__ == "__main__":
+    sample_data = {
+        "date": "1403-05-11",
+        "network": "Solana",
+        "tokens": [
+            {"name": "Ani", "status": "green", "flags": ["جزئیات", "❗️"]},
+            {"name": "KORI", "status": "green", "flags": ["جزئیات"]}
+        ],
+        "winrate": "50%"
+    }
+    path = save_watchlist(sample_data)
+    print(f"✅ فایل ذخیره شد: {path}")
+
+
+
+📁 MimAT/utils/match_token_details.py
+----------------------------------------
+"""
+اتصال تحلیل به توکن
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/bots/channel_listener.py
+------------------------------------
+# bots/channel_listener.py
+# شنود پیام‌های جدید یا ویرایش‌شده از کانال و گروه تستی + ذخیره + واکنش
+
+import os
+import json
+from datetime import datetime, date
+from telethon import TelegramClient, events
+from core.reaction_engine import handle_message
+
+# بارگذاری تنظیمات
+with open("config/config.json") as f:
+    config = json.load(f)
+
+api_id = config["api_id"]
+api_hash = config["api_hash"]
+channel_id = config["channel_id"]
+chat_id = config["chat_id"]
+session_name = config["session_name"]
+
+RAW_DIR = "data/raw_messages"
+os.makedirs(RAW_DIR, exist_ok=True)
+
+# JSON serializer برای datetime
+def json_serial(obj):
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    raise TypeError(f"Type {type(obj)} not serializable")
+
+# پاکسازی کامل ساختارهای غیرداچس JSON مثل bytes
+def sanitize_for_json(obj):
+    if isinstance(obj, (bytes, bytearray)):
+        return f"<{type(obj).__name__} removed>"
+    elif isinstance(obj, dict):
+        return {k: sanitize_for_json(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [sanitize_for_json(item) for item in obj]
+    elif isinstance(obj, tuple):
+        return tuple(sanitize_for_json(item) for item in obj)
+    else:
+        return obj
+
+# ذخیره پیام به فایل JSON
+def save_raw_message(event, event_type):
+    try:
+        msg = event.message.to_dict()
+        clean_msg = sanitize_for_json(msg)
+        clean_msg["event_type"] = event_type
+        clean_msg["saved_at"] = datetime.utcnow().isoformat()
+        msg_id = clean_msg["id"]
+        filename = os.path.join(RAW_DIR, f"msg_{msg_id}.json")
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(clean_msg, f, ensure_ascii=False, indent=2, default=json_serial)
+        print(f"💾 پیام {event_type} ذخیره شد: {msg_id}")
+    except Exception as e:
+        print(f"❌ خطا در ذخیره پیام {event_type}: {e}")
+
+# کلاینت Telethon
+client = TelegramClient(session_name, api_id, api_hash)
+
+@client.on(events.NewMessage(chats=[channel_id, chat_id]))
+async def new_message_handler(event):
+    save_raw_message(event, "new")
+    await handle_message(event.message, event_type="new")
+
+@client.on(events.MessageEdited(chats=[channel_id, chat_id]))
+async def edited_message_handler(event):
+    if not event.message.text:
+        return
+    save_raw_message(event, "edited")
+    await handle_message(event.message, event_type="edited")
+
+def main():
+    print("🤖 channel_listener.py فعال شد. منتظر پیام‌های کانال و گروه تستی هستم...")
+    with client:
+        client.run_until_disconnected()
+
+if __name__ == "__main__" or __name__ == "bots.channel_listener":
+    main()
+
+
+
+📁 MimAT/bots/pinned_message_manager.py
+------------------------------------------
+# bots/pinned_message_manager.py
+
+from telethon.tl.functions.channels import GetFullChannel
+from telethon.tl.types import PeerChannel
+
+async def get_pinned_message_id(client, chat_id):
+    try:
+        full = await client(GetFullChannel(channel=PeerChannel(chat_id)))
+        return full.full_chat.pinned_msg_id
+    except Exception as e:
+        print(f"❌ خطا در get_pinned_message_id: {e}")
+        return None
+
+
+
+📁 MimAT/bots/message_sender_bot.py
+--------------------------------------
+# bots/message_sender_bot.py
+
+import json
+import os
+from telethon import TelegramClient
+
+# بارگذاری تنظیمات
+with open("config/config_bot.json") as f:  
+    config = json.load(f)
+
+BOT_TOKEN = config["bot_token"]
+CHAT_ID = config["chat_id"]
+API_ID = config["api_id"]
+API_HASH = config["api_hash"]
+SESSION_NAME = config["session_name"]
+PIN_STATE_PATH = "data/state/pin_state.json"
+
+# راه‌اندازی کلاینت
+client = TelegramClient(SESSION_NAME, API_ID, API_HASH)
+client.start(bot_token=BOT_TOKEN)
+
+async def send_message(text, reply_to_id=None, pin=False):
+    try:
+        msg = await client.send_message(CHAT_ID, text, reply_to=reply_to_id) if reply_to_id else await client.send_message(CHAT_ID, text)
+        print(f"📤 پیام ارسال شد: {text[:60]}...")
+
+        if pin:
+            # آن‌پین کردن پیام قبلی (در صورت وجود)
+            if os.path.exists(PIN_STATE_PATH):
+                with open(PIN_STATE_PATH, "r") as f:
+                    prev = json.load(f)
+                    prev_id = prev.get("message_id")
+                    if prev_id:
+                        await client.unpin_message(CHAT_ID, prev_id)
+                        print(f"📌 پیام قبلی آنپین شد: {prev_id}")
+
+            # پین پیام جدید
+            await client.pin_message(CHAT_ID, msg.id, notify=False)
+            print(f"📌 پیام جدید پین شد: {msg.id}")
+
+            os.makedirs(os.path.dirname(PIN_STATE_PATH), exist_ok=True)
+            with open(PIN_STATE_PATH, "w") as f:
+                json.dump({"message_id": msg.id}, f)
+
+        return msg.id
+
+    except Exception as e:
+        print(f"❌ خطا در ارسال پیام یا پین: {e}")
+        return None
+
+
+
+📁 MimAT/test/test_message_classifier.py
+-------------------------------------------
+"""
+تست طبقه‌بندی پیام‌ها به‌صورت مستقل
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 MimAT/test/fetch_last_message.py
+--------------------------------------
+# scripts/fetch_last_message.py
+
+import json
+from telethon.sync import TelegramClient
+from telethon.tl.functions.messages import GetHistoryRequest
+
+# بارگذاری config
+with open("config/config.json") as f:
+    config = json.load(f)
+
+api_id = config["api_id"]
+api_hash = config["api_hash"]
+session_name = config["session_name"]
+channel_id = config["channel_id"]
+
+client = TelegramClient(session_name, api_id, api_hash)
+
+with client:
+    try:
+        entity = client.get_entity(channel_id)
+        history = client(GetHistoryRequest(
+            peer=entity,
+            limit=1,
+            offset_date=None,
+            offset_id=0,
+            max_id=0,
+            min_id=0,
+            add_offset=0,
+            hash=0
+        ))
+        if history.messages:
+            msg = history.messages[0]
+            print("📬 آخرین پیام دریافت‌شده:\n")
+            print("🆔 ID:", msg.id)
+            print("📅 تاریخ:", msg.date)
+            print("✉️ متن:\n", msg.message)
+        else:
+            print("⚠️ هیچ پیامی یافت نشد.")
+    except Exception as e:
+        print("❌ خطا:", e)
+
+
+
+📁 MimAT/test/test_channel_listener.py
+-----------------------------------------
+"""
+تست عملکرد channel_listener بدون اتصال واقعی
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 scripts/file_backup.py
+----------------------------
+# scripts/file_backup.py
+
+"""
+📦 اسکریپت: file_backup.py
+📌 شرح: پشتیبان‌گیری ساختارمند از فایل‌های حساس پروژه
+✅ وظایف:
+    - ساخت فولدر تاریخ‌دار
+    - کپی فایل‌های state، واچ‌لیست و لاگ
+    - گزارش نتیجه
+"""
+
+import os
+import shutil
+from datetime import datetime
+
+# مسیرهای اصلی
+FILES_TO_BACKUP = [
+    "data/state/db_state.json",
+]
+FOLDER_TO_BACKUP = [
+    "data/watchlists",
+    "logs"
+]
+
+# مسیر خروجی
+now_str = datetime.now().strftime("%Y%m%d_%H%M%S")
+backup_dir = os.path.join("backups", now_str)
+os.makedirs(backup_dir, exist_ok=True)
+
+print(f"🚀 شروع بکاپ‌گیری در مسیر: {backup_dir}")
+
+# بکاپ فایل‌ها
+for file_path in FILES_TO_BACKUP:
+    if os.path.exists(file_path):
+        dest = os.path.join(backup_dir, os.path.basename(file_path))
+        shutil.copy(file_path, dest)
+        print(f"✅ فایل ذخیره شد: {file_path}")
+    else:
+        print(f"⚠️ فایل یافت نشد: {file_path}")
+
+# بکاپ پوشه‌ها
+for folder_path in FOLDER_TO_BACKUP:
+    if os.path.exists(folder_path):
+        dest = os.path.join(backup_dir, os.path.basename(folder_path))
+        shutil.copytree(folder_path, dest)
+        print(f"📁 پوشه ذخیره شد: {folder_path}")
+    else:
+        print(f"⚠️ پوشه یافت نشد: {folder_path}")
+
+print("🎉 عملیات بکاپ‌گیری کامل شد.")
+
+
+
+📁 scripts/scan_python_files.py
+----------------------------------
+# scripts/scan_python_files.py
+
+import os
+
+ROOT_DIR = "."  # مسیر پروژه
+IGNORE_DIRS = {"venv", ".git", "__pycache__", ".mypy_cache", ".vscode"}
+
+output_path = "ALL_CODE_DUMP.txt"
+
+with open(output_path, "w", encoding="utf-8") as out:
+    for dirpath, dirnames, filenames in os.walk(ROOT_DIR):
+        # فیلتر دایرکتوری‌های مزاحم
+        dirnames[:] = [d for d in dirnames if d not in IGNORE_DIRS]
+
+        for filename in filenames:
+            if filename.endswith(".py"):
+                full_path = os.path.join(dirpath, filename)
+                rel_path = os.path.relpath(full_path, ROOT_DIR)
+
+                out.write(f"\n📁 {rel_path}\n")
+                out.write("-" * (len(rel_path) + 6) + "\n")
+
+                try:
+                    with open(full_path, "r", encoding="utf-8") as f:
+                        out.write(f.read())
+                except Exception as e:
+                    out.write(f"[❌ خطا در خواندن فایل: {e}]\n")
+
+                out.write("\n\n")
+
+print(f"✅ تمام کدها ذخیره شدند در: {output_path}")
+
+
+
+📁 scripts/forever_runner.py
+-------------------------------
+# scripts/forever_runner.py
+
+import subprocess
+import time
+import os
+from datetime import datetime
+
+SCRIPT_PATH = os.path.abspath("bots/channel_listener.py")
+PROJECT_ROOT = os.path.abspath(".")
+
+def run_forever():
+    while True:
+        print(f"\n🌀 اجرای مجدد در: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+        try:
+            subprocess.run(
+                ["python", SCRIPT_PATH],
+                env={**os.environ, "PYTHONPATH": PROJECT_ROOT}
+            )
+        except Exception as e:
+            print(f"❌ خطا در اجرای listener: {e}")
+        
+        print("🔄 تلاش برای اجرای مجدد پس از 5 ثانیه...\n")
+        time.sleep(5)
+
+
+if __name__ == "__main__":
+    run_forever()
+
+
+
+📁 scripts/cleanup_old_files.py
+----------------------------------
+# scripts/cleanup_old_files.py
+
+"""
+✂️ اسکریپت: cleanup_old_files.py
+📌 پاک‌سازی فایل‌ها و پوشه‌های قدیمی‌تر از تعداد روز مشخص
+"""
+
+import os
+import time
+from datetime import datetime, timedelta
+
+# مسیرهایی که باید بررسی شوند
+TARGET_PATHS = [
+    "data/watchlists",
+    "logs",
+    "backups"
+]
+
+# سن مجاز فایل‌ها (بر حسب روز)
+MAX_AGE_DAYS = 7
+
+def is_old(file_path, max_age_days):
+    """ بررسی می‌کند آیا فایل یا پوشه قدیمی‌تر از حد مجاز است؟ """
+    file_mtime = os.path.getmtime(file_path)
+    file_age = datetime.now() - datetime.fromtimestamp(file_mtime)
+    return file_age > timedelta(days=max_age_days)
+
+def cleanup_old_files():
+    print(f"🧹 شروع پاکسازی فایل‌ها و پوشه‌های قدیمی‌تر از {MAX_AGE_DAYS} روز...\n")
+
+    for folder in TARGET_PATHS:
+        if not os.path.exists(folder):
+            print(f"⚠️ مسیر وجود ندارد: {folder}")
+            continue
+
+        for filename in os.listdir(folder):
+            full_path = os.path.join(folder, filename)
+            try:
+                if is_old(full_path, MAX_AGE_DAYS):
+                    if os.path.isfile(full_path):
+                        os.remove(full_path)
+                        print(f"🗑 فایل حذف شد: {full_path}")
+                    elif os.path.isdir(full_path):
+                        import shutil
+                        shutil.rmtree(full_path)
+                        print(f"🗑 پوشه حذف شد: {full_path}")
+            except Exception as e:
+                print(f"❌ خطا در حذف {full_path}: {e}")
+
+    print("\n✅ پاکسازی کامل شد.")
+
+if __name__ == "__main__":
+    cleanup_old_files()
+
+
+
+📁 utils/full_test_runner.py
+-------------------------------
+# utils/full_test_runner.py
+
+"""
+🧪 اجرای تست end-to-end برای فاز ۱
+📌 بررسی اتصال تمام ماژول‌های اصلی:
+    - classifier
+    - filter
+    - state updater
+    - version tracker
+    - writer
+"""
+
+import sys
+import os
+import json
+from datetime import datetime
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from utils.message_classifier import classify_message_type
+from utils.irrelevant_filter import is_irrelevant_message
+from utils.watchlist_writer import save_watchlist
+from utils.version_tracker import compare_watchlists
+from utils.watchlist_diff_checker import generate_watchlist_diff
+from utils.token_state_updater import update_token_state
+
+
+def simulate_watchlist_message():
+    """ پیام تستی شبیه واچ‌لیست واقعی """
+    return {
+        "date": "1403-05-12",
+        "network": "Solana",
+        "tokens": [
+            {"name": "ZORO", "status": "green", "flags": ["🚀", "🔒"]},
+            {"name": "PEPI", "status": "yellow", "flags": ["👀"]},
+            {"name": "KORI", "status": "green", "flags": []}
+        ],
+        "winrate": "57%"
+    }
+
+
+def full_test_run():
+    print("\n🚀 شروع تست کامل سیستم")
+
+    # ۱. دریافت پیام ساختگی
+    message_text = "🔍 واچ‌لیست امروز | فرصت‌های سبز جدید"
+    print(f"\n📥 پیام دریافتی: {message_text}")
+
+    # ۲. فیلتر پیام‌های بی‌ربط
+    if is_irrelevant_message(message_text):
+        print("⛔️ پیام بی‌ربط تشخیص داده شد. تست متوقف شد.")
+        return
+
+    # ۳. طبقه‌بندی پیام
+    msg_type = classify_message_type(message_text)
+    print(f"🔍 نوع پیام: {msg_type}")
+
+    if msg_type != "watchlist":
+        print("⚠️ پیام تستی باید از نوع watchlist باشد.")
+        return
+
+    # ۴. شبیه‌سازی دریافت واچ‌لیست
+    new_watchlist = simulate_watchlist_message()
+
+    # ۵. ذخیره واچ‌لیست
+    saved_path = save_watchlist(new_watchlist)
+    print(f"💾 واچ‌لیست ذخیره شد: {saved_path}")
+
+    # ۶. بروزرسانی state
+    result = update_token_state(new_watchlist)
+    print(f"📊 نتیجه به‌روزرسانی state:\n{json.dumps(result, ensure_ascii=False, indent=2)}")
+
+    # ۷. بررسی تفاوت با نسخه قبلی (اگر وجود داشت)
+    if result.get("changes"):
+        print("📌 تفاوت نسخه جدید با قبلی:")
+        detailed_diff = generate_watchlist_diff(
+            result["changes"].get("prev_watchlist", {}),
+            new_watchlist
+        )
+        print(json.dumps(detailed_diff, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    full_test_run()
+
+
+
+📁 utils/extract_watchlist_structured.py
+-------------------------------------------
+# utils/extract_watchlist_structured.py
+
+import re
+from datetime import datetime
+from persiantools.jdatetime import JalaliDate
+
+def extract_watchlist_structured(text: str) -> dict:
+    lines = text.strip().splitlines()
+    result = {
+        "date": None,
+        "network": None,
+        "tokens": [],
+        "winrate": None
+    }
+
+    # تاریخ
+    date_match = re.search(r"\((.+\d+\s+(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند))\)", text)
+    if date_match:
+        jalali_str = date_match.group(1).strip()
+        try:
+            parts = jalali_str.split()
+            if len(parts) >= 2:
+                day = int(parts[1])
+                month_map = {
+                    "فروردین": 1, "اردیبهشت": 2, "خرداد": 3,
+                    "تیر": 4, "مرداد": 5, "شهریور": 6,
+                    "مهر": 7, "آبان": 8, "آذر": 9,
+                    "دی": 10, "بهمن": 11, "اسفند": 12
+                }
+                month = month_map.get(parts[2], 1)
+                today = JalaliDate.today()
+                year = today.year
+                result["date"] = f"{year:04d}-{month:02d}-{day:02d}"
+        except:
+            pass
+
+    # شبکه
+    for line in lines:
+        if "شبکه" in line.lower():
+            result["network"] = line.replace("شبکه", "").replace("solana", "Solana").strip()
+
+    # توکن‌ها
+    for line in lines:
+        match = re.match(r"^[🟢🟡🔴]\s+#?([A-Za-z0-9_]+)\s*\(([^)]+)\)?\s*(.*)", line.strip())
+        if match:
+            symbol = match.group(1)
+            status = line[0]
+            status_map = {"🟢": "green", "🟡": "yellow", "🔴": "red"}
+            flags = match.group(2).split(" ") + match.group(3).split(" ")
+            flags = [f.strip() for f in flags if f.strip()]
+            result["tokens"].append({
+                "name": symbol,
+                "status": status_map.get(status, "unknown"),
+                "flags": flags
+            })
+
+    # WinRate
+    wr = re.search(r"winrate[:：]?\s*(\d+%)", text, re.IGNORECASE)
+    if wr:
+        result["winrate"] = wr.group(1)
+
+    return result
+
+
+
+📁 utils/message_classifier.py
+---------------------------------
+# utils/message_classifier.py
+
+"""
+📦 ماژول: message_classifier.py
+📌 وظیفه: تشخیص نوع پیام دریافتی از کانال میم‌کوین‌یاب
+📥 ورودی: متن پیام
+📤 خروجی: یکی از موارد زیر:
+    - watchlist
+    - token_analysis
+    - signal
+    - pump_report
+    - watchlist_report
+    - unknown
+"""
+
+import re
+
+def is_watchlist_performance_report(text: str, reply_to_pinned: bool = False) -> bool:
+    """
+    تشخیص پیام گزارش عملکرد واچ‌لیست (مثلاً فرصت‌های سودده ۲۴ ساعت اخیر)
+    """
+    conditions_met = (
+        "فرصت‌های سودده" in text or
+        "۲۴ ساعت اخیر" in text or
+        "24 ساعت اخیر" in text or
+        "درصد سود" in text or
+        "سودده" in text or
+        "total:" in text.lower() or
+        re.search(r"#\w+\s+\d+%", text) is not None
+    )
+    return conditions_met and reply_to_pinned
+
+
+def classify_message(text: str, reply_to_pinned: bool = False) -> str:
+    """
+    طبقه‌بندی نوع پیام بر اساس محتوای آن
+    """
+    text = text.lower()
+
+    if "واچ‌لیست امروز" in text or "🔍 واچ‌لیست" in text:
+        return "watchlist"
+
+    if "آدرس کانترکت" in text and "gmgn" in text:
+        return "signal"
+
+    if "قیمت اولیه" in text and "قیمت الان" in text:
+        return "pump_report"
+
+    if "سطح ریسک" in text and "📈" in text and "📊" in text:
+        return "token_analysis"
+
+    if is_watchlist_performance_report(text, reply_to_pinned=reply_to_pinned):
+        return "watchlist_report"
+
+    return "unknown"
+
+
+# ⬇️ برای سازگاری با ایمپورت در فایل‌های دیگر
+def classify_message_type(text: str) -> str:
+    return classify_message(text)
+
+
+
+📁 utils/version_tracker.py
+------------------------------
+# utils/version_tracker.py
+
+"""
+مقایسه نسخه‌های مختلف واچ‌لیست و تشخیص تغییرات مهم
+"""
+
+from typing import Dict, List
+
+
+def extract_token_map(watchlist: Dict) -> Dict[str, Dict]:
+    """
+    ساخت دیکشنری با کلید: نام توکن
+    """
+    token_map = {}
+    for token in watchlist.get("tokens", []):
+        name = token.get("name", "").upper().strip()
+        if name:
+            token_map[name] = {
+                "status": token.get("status", "").lower(),
+                "flags": sorted([f.strip() for f in token.get("flags", []) if f.strip()])
+            }
+    return token_map
+
+
+def compare_watchlists(old_watchlist: Dict, new_watchlist: Dict) -> Dict:
+    """
+    مقایسه دو واچ‌لیست ساختاریافته و ارائه تغییرات محتوایی
+    """
+    old_map = extract_token_map(old_watchlist)
+    new_map = extract_token_map(new_watchlist)
+
+    added = []
+    removed = []
+    changed = []
+
+    for name in new_map:
+        if name not in old_map:
+            added.append(name)
+        else:
+            old_token = old_map[name]
+            new_token = new_map[name]
+            if old_token != new_token:
+                changed.append(name)
+
+    for name in old_map:
+        if name not in new_map:
+            removed.append(name)
+
+    is_new_version = bool(added or removed or changed)
+
+    return {
+        "is_new_version": is_new_version,
+        "added_tokens": added,
+        "removed_tokens": removed,
+        "changed_flags": changed
+    }
+
+
+# 🧪 تست دستی مستقل
+if __name__ == "__main__":
+    import json
+
+    with open("data/watchlists/watchlist_1403-05-10.json", "r", encoding="utf-8") as f1, \
+         open("data/watchlists/watchlist_1403-05-11.json", "r", encoding="utf-8") as f2:
+        w1 = json.load(f1)
+        w2 = json.load(f2)
+
+        diff = compare_watchlists(w1, w2)
+        print("📊 نتیجه مقایسه:")
+        print(json.dumps(diff, ensure_ascii=False, indent=2))
+
+
+
+📁 utils/token_state_updater.py
+----------------------------------
+# utils/token_state_updater.py
+
+"""
+📦 ماژول: token_state_updater.py
+📌 شرح: به‌روزرسانی وضعیت مرکزی سیستم پس از دریافت واچ‌لیست جدید
+✅ وظایف:
+    - بررسی تفاوت واچ‌لیست جدید با نسخه قبلی (مقایسه محتوایی)
+    - ثبت نسخه جدید در state (db_state.json)
+    - تغییر وضعیت "expected_watchlist_window" به حالت "received"
+    - شمارش توکن‌ها و ذخیره ساختار کامل واچ‌لیست در state
+🧩 وابسته به:
+    - core/state_manager.py
+    - utils/version_tracker.py
+📁 خروجی:
+    - به‌روزرسانی ساختاری در data/state/db_state.json
+"""
+
+import os
+import json
+from datetime import datetime
+from core.state_manager import load_state, save_state
+from utils.version_tracker import compare_watchlists
+
+
+def update_token_state(new_watchlist: dict) -> dict:
+    """
+    بررسی تفاوت با واچ‌لیست قبلی و به‌روزرسانی state کلی سیستم
+    """
+    state = load_state()
+    prev_watchlist = state.get("latest_watchlist", {}).get("data")
+
+    # مقایسه با نسخه قبلی (اگر وجود داشته باشد)
+    changes = {}
+    if prev_watchlist:
+        changes = compare_watchlists(prev_watchlist, new_watchlist)
+        if not changes["is_new_version"]:
+            print("⚠️ واچ‌لیست جدید تفاوت معناداری با قبلی ندارد.")
+            return {"updated": False, "reason": "no_change"}
+
+    # ساخت وضعیت جدید واچ‌لیست
+    new_watchlist_state = {
+        "date": new_watchlist.get("date"),
+        "received_at": datetime.utcnow().isoformat(),
+        "status": "received",
+        "token_count": len(new_watchlist.get("tokens", [])),
+        "data": new_watchlist
+    }
+
+    # بروزرسانی در state
+    state["latest_watchlist"] = new_watchlist_state
+    state.setdefault("expected_watchlist_window", {})["status"] = "received"
+
+    save_state(state)
+    print(f"✅ state به‌روزرسانی شد برای واچ‌لیست تاریخ {new_watchlist.get('date')}")
+
+    return {
+        "updated": True,
+        "changes": changes,
+        "token_count": new_watchlist_state["token_count"]
+    }
+
+
+# 🧪 تست دستی
+if __name__ == "__main__":
+    import glob
+
+    files = sorted(glob.glob("data/watchlists/*.json"))
+    if len(files) < 2:
+        print("❌ حداقل دو فایل واچ‌لیست برای تست نیاز است.")
+    else:
+        with open(files[-1], encoding="utf-8") as f:
+            latest = json.load(f)
+        result = update_token_state(latest)
+        print("📊 نتیجه:", json.dumps(result, ensure_ascii=False, indent=2))
+
+
+
+📁 utils/extract_summary.py
+------------------------------
+# utils/extract_summary.py
+import re
+
+def extract_summary(text: str) -> str:
+    summary_lines = []
+
+    # سطح ریسک
+    risk_match = re.search(r"(🟢|🟡|🔴)\s*سطح ریسک.*", text)
+    if risk_match:
+        summary_lines.append(risk_match.group(0))
+
+    # نماد (با # یا Bold یا ایتالیک)
+    symbol_match = re.search(r"(#|[*_])([A-Za-z0-9]{2,20})", text)
+    if symbol_match:
+        summary_lines.append(f"▫️ نماد: {symbol_match.group(0)}")
+
+    # قیمت
+    price_match = re.search(r"(قیمت|🏷️ قیمت):?\s*[\d.]+", text)
+    if price_match:
+        summary_lines.append(price_match.group(0))
+
+    # لینک معامله در GMGN
+    if "gmgn" in text.lower():
+        summary_lines.append("📊 معامله در GMGN")
+
+    # در صورت نبود اطلاعات خاص
+    if not summary_lines:
+        return text.strip().splitlines()[0][:50]
+
+    return "\n".join(summary_lines)
+
+
+
+📁 utils/duplicate_detector.py
+---------------------------------
+# utils/duplicate_detector.py
+# بررسی اینکه آیا پیام قبلاً لاگ شده یا نه (برای جلوگیری از دوباره‌کاری)
+
+import csv
+import os
+
+LOG_PATH = "logs/messages_log.csv"
+
+def is_duplicate(message_id):
+    if not os.path.exists(LOG_PATH):
+        return False
+
+    try:
+        with open(LOG_PATH, "r", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if row.get("message_id") == str(message_id):
+                    return True
+    except Exception as e:
+        print(f"❌ خطا در بررسی تکراری بودن پیام: {e}")
+    return False
+
+
+
+📁 utils/irrelevant_filter.py
+--------------------------------
+# utils/irrelevant_filter.py
+# نادیده‌گیری پیام‌های بی‌ربط یا تبلیغاتی
+
+import re
+
+def is_irrelevant_message(text: str) -> bool:
+    text = text.lower()
+
+    # پیام‌های کوتاه و بی‌معنا
+    if len(text.strip()) < 20:
+        return True
+
+    # فقط ایموجی یا نمادهای تکراری
+    if re.fullmatch(r"[^\w\s]{5,}", text.strip()):
+        return True
+
+    # تبلیغ، ادمین، دوره، گروه و ... 
+    ad_keywords = [
+        "joinchat", "t.me/", "برای ارتباط", "ادمین", "دوره آموزشی",
+        "تبلیغ", "کانال ما", "ربات خرید", "سیگنال رایگان", "خرید اشتراک",
+        "لینک گروه", "مربی", "سپاس", "پرداخت"
+    ]
+    if any(kw in text for kw in ad_keywords):
+        return True
+
+    # اگر هیچ واژه کلیدی مهمی نداشته باشه → بی‌ربط
+    core_keywords = ["واچ‌لیست", "تحلیل", "سیگنال", "آدرس کانترکت", "gmgn", "📈", "#"]
+    if not any(kw in text for kw in core_keywords):
+        return True
+
+    return False
+
+# 🧪 تست سریع
+if __name__ == "__main__":
+    test = "برای ارتباط با ادمین به لینک زیر مراجعه کنید"
+    print("بی‌ربط؟", is_irrelevant_message(test))
+
+
+
+📁 utils/detect_watchlist_message.py
+---------------------------------------
+# utils/detect_watchlist_message.py
+
+import re
+from datetime import datetime
+
+def normalize_text(text):
+    replacements = {
+        '“': '"', '”': '"',
+        '‘': "'", '’': "'",
+        '«': '"', '»': '"',
+    }
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+    return text
+
+def is_watchlist_message(text: str, msg_time: datetime = None) -> bool:
+    text = normalize_text(text)
+    joined_text = " ".join(text.strip().splitlines()).lower()
+
+    # معیار ۱: وجود واژه واچ‌لیست + تاریخ شمسی
+    if re.search(r"واچ[‌]؟لیست\s+امروز\s*\(.+\d+\s+(فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند)\)", joined_text):
+        return True
+
+    # معیار ۲: وجود خطوط نماد با ایموجی رنگی
+    token_lines = re.findall(r"^[🟢🟡🔴]\s+#?[A-Za-z0-9_]+.*$", text, re.MULTILINE)
+    if len(token_lines) >= 5:
+        return True
+
+    # معیار ۳: وجود عبارت WinRate یا درصدها
+    if "winrate" in joined_text or re.search(r"✅\d+%", joined_text):
+        return True
+
+    # معیار ۴: زمان ارسال (بین 22:00 تا 00:30)
+    if msg_time:
+        if msg_time.hour in [22, 23] or (msg_time.hour == 0 and msg_time.minute <= 30):
+            return True
+
+    return False
+
+
+
+📁 utils/analysis_store.py
+-----------------------------
+# utils/analysis_store.py
+# ذخیره تحلیل هر توکن به‌صورت فایل مجزا در data/token_analysis/
+
+import os
+import json
+from datetime import datetime
+
+OUTPUT_DIR = "data/token_analysis"
+
+def save_token_analysis(token_name: str, text: str, msg_id: int = None, event_type: str = "new") -> str:
+    """
+    ذخیره تحلیل متنی برای هر توکن به‌صورت فایل مجزا (JSON)
+    """
+    if not token_name:
+        raise ValueError("❌ نام توکن نامعتبر است")
+
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    timestamp = datetime.utcnow().strftime("%Y-%m-%dT%H-%M-%S")
+    filename = f"{token_name.upper()}_{timestamp}.json"
+    filepath = os.path.join(OUTPUT_DIR, filename)
+
+    data = {
+        "token": token_name.upper(),
+        "timestamp": timestamp,
+        "event_type": event_type,
+        "message_id": msg_id,
+        "content": text.strip()
+    }
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    print(f"📥 تحلیل ذخیره شد: {filepath}")
+    return filepath
+
+# 🧪 تست ساده
+if __name__ == "__main__":
+    test_text = "🟡 سطح ریسک: متوسط\n🏷️ قیمت: 0.0012\n📊 حجم: 200k"
+    save_token_analysis("TOK123", test_text, msg_id=12345, event_type="new")
+
+
+
+📁 utils/watchlist_diff_checker.py
+-------------------------------------
+# utils/watchlist_diff_checker.py
+
+"""
+📦 ماژول: watchlist_diff_checker.py
+📌 شرح: بررسی تفاوت‌های دقیق بین دو واچ‌لیست و تولید گزارش تفکیکی
+✅ وظایف:
+    - مقایسه واچ‌لیست جدید و قدیم
+    - استخراج توکن‌های اضافه‌شده، حذف‌شده و تغییر‌یافته
+    - تولید خروجی قابل‌تحلیل برای لاگ‌گیری یا واکنش هوشمند
+🧩 وابسته به: version_tracker.py
+"""
+
+from typing import Dict, List
+from utils.version_tracker import extract_token_map
+
+
+def generate_watchlist_diff(old_watchlist: Dict, new_watchlist: Dict) -> Dict:
+    """
+    خروجی:
+    {
+        "added": [...],
+        "removed": [...],
+        "status_changed": [...],
+        "flags_changed": [...],
+        "both_changed": [...],
+        "unchanged": [...]
+    }
+    """
+
+    old_map = extract_token_map(old_watchlist)
+    new_map = extract_token_map(new_watchlist)
+
+    added = []
+    removed = []
+    status_changed = []
+    flags_changed = []
+    both_changed = []
+    unchanged = []
+
+    for name, new_token in new_map.items():
+        if name not in old_map:
+            added.append(name)
+        else:
+            old_token = old_map[name]
+            status_diff = old_token["status"] != new_token["status"]
+            flags_diff = old_token["flags"] != new_token["flags"]
+
+            if status_diff and flags_diff:
+                both_changed.append(name)
+            elif status_diff:
+                status_changed.append(name)
+            elif flags_diff:
+                flags_changed.append(name)
+            else:
+                unchanged.append(name)
+
+    for name in old_map:
+        if name not in new_map:
+            removed.append(name)
+
+    return {
+        "added": added,
+        "removed": removed,
+        "status_changed": status_changed,
+        "flags_changed": flags_changed,
+        "both_changed": both_changed,
+        "unchanged": unchanged
+    }
+
+
+# 🧪 تست دستی
+if __name__ == "__main__":
+    import json
+    import glob
+
+    files = sorted(glob.glob("data/watchlists/*.json"))
+    if len(files) < 2:
+        print("❌ برای تست نیاز به دو فایل واچ‌لیست است.")
+    else:
+        with open(files[-2], encoding="utf-8") as f1, open(files[-1], encoding="utf-8") as f2:
+            w1 = json.load(f1)
+            w2 = json.load(f2)
+
+        diff = generate_watchlist_diff(w1, w2)
+        print("📊 تغییرات واچ‌لیست:")
+        print(json.dumps(diff, ensure_ascii=False, indent=2))
+
+
+
+📁 utils/watchlist_writer.py
+-------------------------------
+# utils/watchlist_writer.py
+
+"""
+📦 ماژول: watchlist_writer.py
+📌 شرح: ذخیره واچ‌لیست ساختاریافته در فایل JSON با تاریخ مشخص
+✅ وظایف:
+    - تولید نام فایل بر اساس تاریخ واچ‌لیست
+    - ایجاد مسیر ذخیره (data/watchlists)
+    - جلوگیری از بازنویسی فایل‌های قبلی
+🧩 وابسته به: ندارد
+"""
+
+import os
+import json
+from datetime import datetime
+
+def save_watchlist(watchlist_data: dict, output_dir="data/watchlists") -> str:
+    """
+    ذخیره واچ‌لیست ساختاریافته در مسیر مشخص شده بر اساس تاریخ
+    خروجی: مسیر فایل ذخیره‌شده
+    """
+    date_str = watchlist_data.get("date")
+    if not date_str:
+        date_str = datetime.now().strftime("%Y-%m-%d")
+
+    os.makedirs(output_dir, exist_ok=True)
+    filename = f"watchlist_{date_str}.json"
+    filepath = os.path.join(output_dir, filename)
+
+    # جلوگیری از بازنویسی فایل اگر از قبل وجود دارد
+    if os.path.exists(filepath):
+        print(f"⚠️ فایل قبلاً ذخیره شده: {filepath} - عملیات انجام نشد.")
+        return filepath
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(watchlist_data, f, ensure_ascii=False, indent=2)
+
+    print(f"✅ واچ‌لیست ذخیره شد: {filepath}")
+    return filepath
+
+
+# 🧪 تست مستقل
+if __name__ == "__main__":
+    sample_data = {
+        "date": "1403-05-11",
+        "network": "Solana",
+        "tokens": [
+            {"name": "Ani", "status": "green", "flags": ["جزئیات", "❗️"]},
+            {"name": "KORI", "status": "green", "flags": ["جزئیات"]}
+        ],
+        "winrate": "50%"
+    }
+    path = save_watchlist(sample_data)
+    print(f"📁 مسیر فایل: {path}")
+
+
+
+📁 utils/match_token_details.py
+----------------------------------
+"""
+اتصال تحلیل به توکن
+"""
+
+# TODO: پیاده‌سازی
+
+
+
+📁 bots/channel_listener.py
+------------------------------
+# bots/channel_listener.py
+# شنود پیام‌های جدید یا ویرایش‌شده از کانال و گروه تستی + ذخیره + واکنش
+
+import os
+import json
+from datetime import datetime, date
+from telethon import TelegramClient, events
+from core.reaction_engine import handle_message
+
+# بارگذاری تنظیمات
+with open("config/config.json") as f:
+    config = json.load(f)
+
+api_id = config["api_id"]
+api_hash = config["api_hash"]
+channel_id = config["channel_id"]
+chat_id = config["chat_id"]
+session_name = config["session_name"]
+
+RAW_DIR = "data/raw_messages"
+os.makedirs(RAW_DIR, exist_ok=True)
+
+# JSON serializer برای datetime
+def json_serial(obj):
+    if isinstance(obj, (datetime, date)):
+        return obj.isoformat()
+    raise TypeError(f"Type {type(obj)} not serializable")
+
+# پاکسازی کامل ساختارهای غیرداچس JSON مثل bytes
+def sanitize_for_json(obj):
+    if isinstance(obj, (bytes, bytearray)):
+        return f"<{type(obj).__name__} removed>"
+    elif isinstance(obj, dict):
+        return {k: sanitize_for_json(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [sanitize_for_json(item) for item in obj]
+    elif isinstance(obj, tuple):
+        return tuple(sanitize_for_json(item) for item in obj)
+    else:
+        return obj
+
+# ذخیره پیام به فایل JSON
+def save_raw_message(event, event_type):
+    try:
+        msg = event.message.to_dict()
+        clean_msg = sanitize_for_json(msg)
+        clean_msg["event_type"] = event_type
+        clean_msg["saved_at"] = datetime.utcnow().isoformat()
+        msg_id = clean_msg["id"]
+        filename = os.path.join(RAW_DIR, f"msg_{msg_id}.json")
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(clean_msg, f, ensure_ascii=False, indent=2, default=json_serial)
+        print(f"💾 پیام {event_type} ذخیره شد: {msg_id}")
+    except Exception as e:
+        print(f"❌ خطا در ذخیره پیام {event_type}: {e}")
+
+# کلاینت Telethon
+client = TelegramClient(session_name, api_id, api_hash)
+
+@client.on(events.NewMessage(chats=[channel_id, chat_id]))
+async def new_message_handler(event):
+    save_raw_message(event, "new")
+    await handle_message(event.message, event_type="new")
+
+@client.on(events.MessageEdited(chats=[channel_id, chat_id]))
+async def edited_message_handler(event):
+    if not event.message.text:
+        return
+    save_raw_message(event, "edited")
+    await handle_message(event.message, event_type="edited")
+
+def main():
+    print("🤖 channel_listener.py فعال شد. منتظر پیام‌های کانال و گروه تستی هستم...")
+    with client:
+        client.run_until_disconnected()
+
+if __name__ == "__main__" or __name__ == "bots.channel_listener":
+    main()
+
+
+
+📁 bots/pinned_message_manager.py
+------------------------------------
+# bots/pinned_message_manager.py
+
+from telethon.tl.functions.channels import GetFullChannel
+from telethon.tl.types import PeerChannel
+
+async def get_pinned_message_id(client, chat_id):
+    try:
+        full = await client(GetFullChannel(channel=PeerChannel(chat_id)))
+        return full.full_chat.pinned_msg_id
+    except Exception as e:
+        print(f"❌ خطا در get_pinned_message_id: {e}")
+        return None
+
+
+
+📁 bots/message_sender_bot.py
+--------------------------------
+# bots/message_sender_bot.py
+
+import json
+import os
+from telethon import TelegramClient
+
+# بارگذاری تنظیمات
+with open("config/config_bot.json") as f:  
+    config = json.load(f)
+
+BOT_TOKEN = config["bot_token"]
+CHAT_ID = config["chat_id"]
+API_ID = config["api_id"]
+API_HASH = config["api_hash"]
+SESSION_NAME = config["session_name"]
+PIN_STATE_PATH = "data/state/pin_state.json"
+
+# راه‌اندازی کلاینت
+client = TelegramClient(SESSION_NAME, API_ID, API_HASH)
+client.start(bot_token=BOT_TOKEN)
+
+async def send_message(text, reply_to_id=None, pin=False):
+    try:
+        msg = await client.send_message(CHAT_ID, text, reply_to=reply_to_id) if reply_to_id else await client.send_message(CHAT_ID, text)
+        print(f"📤 پیام ارسال شد: {text[:60]}...")
+
+        if pin:
+            # آن‌پین کردن پیام قبلی (در صورت وجود)
+            if os.path.exists(PIN_STATE_PATH):
+                with open(PIN_STATE_PATH, "r") as f:
+                    prev = json.load(f)
+                    prev_id = prev.get("message_id")
+                    if prev_id:
+                        await client.unpin_message(CHAT_ID, prev_id)
+                        print(f"📌 پیام قبلی آنپین شد: {prev_id}")
+
+            # پین پیام جدید
+            await client.pin_message(CHAT_ID, msg.id, notify=False)
+            print(f"📌 پیام جدید پین شد: {msg.id}")
+
+            os.makedirs(os.path.dirname(PIN_STATE_PATH), exist_ok=True)
+            with open(PIN_STATE_PATH, "w") as f:
+                json.dump({"message_id": msg.id}, f)
+
+        return msg.id
+
+    except Exception as e:
+        print(f"❌ خطا در ارسال پیام یا پین: {e}")
+        return None
+
+
+
+📁 test/test_message_classifier.py
+-------------------------------------
+# test/test_message_classifier.py
+
+"""
+🧪 تست طبقه‌بندی پیام‌ها با استفاده از message_classifier.py
+"""
+
+from utils.message_classifier import classify_message_type
+
+
+def test_message_classification():
+    samples = [
+        ("🔍 واچ‌لیست امروز (۲ مرداد)", "watchlist"),
+        ("📈 سطح ریسک: متوسط\n📊 حجم: 300K\n#ZORO", "token_analysis"),
+        ("آدرس کانترکت: ABC123... \nلینک خرید در GMGN", "signal"),
+        ("قیمت اولیه: 0.001\nقیمت الان: 0.01", "pump_report"),
+        ("فرصت‌های سودده ۲۴ ساعت اخیر", "watchlist_report"),
+        ("👋 سلام خوبی؟", "unknown")
+    ]
+
+    for i, (text, expected) in enumerate(samples, 1):
+        result = classify_message_type(text)
+        status = "✅" if result == expected else "❌"
+        print(f"{status} تست {i}: {result} ← باید باشد: {expected}")
+
+
+if __name__ == "__main__":
+    test_message_classification()
+
+
+
+📁 test/fetch_last_message.py
+--------------------------------
+# scripts/fetch_last_message.py
+
+import json
+from telethon.sync import TelegramClient
+from telethon.tl.functions.messages import GetHistoryRequest
+
+# بارگذاری config
+with open("config/config.json") as f:
+    config = json.load(f)
+
+api_id = config["api_id"]
+api_hash = config["api_hash"]
+session_name = config["session_name"]
+channel_id = config["channel_id"]
+
+client = TelegramClient(session_name, api_id, api_hash)
+
+with client:
+    try:
+        entity = client.get_entity(channel_id)
+        history = client(GetHistoryRequest(
+            peer=entity,
+            limit=1,
+            offset_date=None,
+            offset_id=0,
+            max_id=0,
+            min_id=0,
+            add_offset=0,
+            hash=0
+        ))
+        if history.messages:
+            msg = history.messages[0]
+            print("📬 آخرین پیام دریافت‌شده:\n")
+            print("🆔 ID:", msg.id)
+            print("📅 تاریخ:", msg.date)
+            print("✉️ متن:\n", msg.message)
+        else:
+            print("⚠️ هیچ پیامی یافت نشد.")
+    except Exception as e:
+        print("❌ خطا:", e)
+
+
+
+📁 test/__init__.py
+----------------------
+
+
+
+📁 test/test_channel_listener.py
+-----------------------------------
+# test/test_channel_listener.py
+
+"""
+🧪 تست عملکرد channel_listener.py با استفاده از پیام ساختگی
+"""
+
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+
+from utils.message_classifier import classify_message_type
+
+
+# ⚙️ شبیه‌سازی یک پیام دریافتی از تلگرام
+class FakeMessage:
+    def __init__(self, text, sender_id=123, is_reply=False):
+        self.text = text
+        self.sender_id = sender_id
+        self.is_reply = is_reply
+
+    def __str__(self):
+        return f"[پیام ساختگی] {self.text}"
+
+
+def handle_fake_message(msg: FakeMessage):
+    print(f"\n📥 دریافت پیام: {msg}")
+    msg_type = classify_message_type(msg.text)
+    print(f"🔍 نوع پیام تشخیص داده‌شده: {msg_type}")
+    return msg_type
+
+
+# 🧪 اجرای تست‌ها
+def run_channel_listener_tests():
+    samples = [
+        "🔍 واچ‌لیست امروز: فرصت‌های خوب پیش رو",
+        "📈 سطح ریسک: پایین\n📊 حجم: 200K\n#BOSS",
+        "آدرس کانترکت: 0xabc123\nلینک خرید: gmgn.ai",
+        "قیمت اولیه: 0.001\nقیمت الان: 0.01",
+        "فرصت‌های سودده ۲۴ ساعت اخیر",
+        "❤️ سلام بچه‌ها خوبی؟"
+    ]
+
+    for i, text in enumerate(samples, 1):
+        fake_msg = FakeMessage(text)
+        result = handle_fake_message(fake_msg)
+        status = "✅" if result != "unknown" or i == 6 else "❌"
+        print(f"{status} تست {i}")
+
+
+if __name__ == "__main__":
+    run_channel_listener_tests()
+
+

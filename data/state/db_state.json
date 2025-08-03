@@ -2,6 +2,39 @@
   "expected_watchlist_window": {
     "start": "23:30",
     "end": "00:15",
-    "status": "missed"
+    "status": "received"
+  },
+  "latest_watchlist": {
+    "date": "1403-05-12",
+    "received_at": "2025-08-03T08:40:40.911003",
+    "status": "received",
+    "token_count": 3,
+    "data": {
+      "date": "1403-05-12",
+      "network": "Solana",
+      "tokens": [
+        {
+          "name": "ZORO",
+          "status": "green",
+          "flags": [
+            "🚀",
+            "🔒"
+          ]
+        },
+        {
+          "name": "PEPI",
+          "status": "yellow",
+          "flags": [
+            "👀"
+          ]
+        },
+        {
+          "name": "KORI",
+          "status": "green",
+          "flags": []
+        }
+      ],
+      "winrate": "57%"
+    }
   }
 }
