@@ -1,0 +1,41 @@
+{
+  "_": "MessageService",
+  "id": 11335,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-07-30T20:15:34+00:00",
+  "action": {
+    "_": "MessageActionPinMessage"
+  },
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": true,
+  "post": true,
+  "legacy": false,
+  "from_id": null,
+  "reply_to": {
+    "_": "MessageReplyHeader",
+    "reply_to_scheduled": false,
+    "forum_topic": false,
+    "quote": false,
+    "reply_to_msg_id": 11334,
+    "reply_to_peer_id": null,
+    "reply_from": null,
+    "reply_media": null,
+    "reply_to_top_id": null,
+    "quote_text": null,
+    "quote_entities": [],
+    "quote_offset": null
+  },
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:38.622072+00:00",
+  "event_type": "after_23-42",
+  "reply_to_message": {
+    "_": "MessageEmpty",
+    "id": 11334,
+    "peer_id": null
+  }
+}

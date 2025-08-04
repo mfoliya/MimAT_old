@@ -1,0 +1,315 @@
+{
+  "_": "Message",
+  "id": 11632,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-03T20:15:49+00:00",
+  "message": "🔍 واچ‌لیست امروز (دوشنبه 13 مرداد)\n\n🔗 شبکه solana\n🟢 #Ani (جزئیات)\n🟢 #TROLL (جزئیات) ❗️\n🟡 #Bucky (جزئیات) ✅20%\n🟡 #Valentine (جزئیات) ✅20%\n🟡 #lmeow (جزئیات) ✅20%\n🟡 #MASK (جزئیات) ❗️\n🟡 #Wizard (جزئیات)\n🟡 #memecoin (جزئیات) ❗️\n🟡 #rudi (جزئیات)\n🔴 #BADRUDI (جزئیات) ✅50%\n🔴 #FARTLESS (جزئیات) ✅50%\n🔴 #Imagine (جزئیات) ✅50%\n🔴 #MULN (جزئیات) ✅50% ⚠️\n🔴 #nothing (جزئیات) ✅50% ❗️\n🔴 #COIN (جزئیات) ✅20% ❗️\n🔴 #Wof (جزئیات) ✅20%\n🔴 #BABY (جزئیات) ❗️\n🔴 #Bonkyo (جزئیات)\n🔴 #MACROHARD (جزئیات) ❗️\n🔴 #TROLLHOUSE (جزئیات) ❗️\n🔴 #WHATRR (جزئیات) ❗️\n🔴 #Wako (جزئیات) ⚠️ ❗️\n\n🎯 WinRate: 45%",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": false,
+  "pinned": true,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 0,
+      "length": 35
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 37,
+      "length": 14
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 55,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 60,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/8ujpQXxnnWvRohU2oCe3eaSzoL7paU2uj3fEn4Zp72US"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 72,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 79,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/4w2cysotX6czaUGmmWg13hDpY4QEMG2CzeKYEQyK9Ama"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 94,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 101,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/C7EUe5HAoerJU2dxnnLr7Mf1zF6YW3LWepUxphfYGLy1"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 118,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 129,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/44goD5iUuiUK5xuGHDnW4jPHehADwtYnxr8qxGi2XYsR"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 146,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 153,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/6d7nMu924e1oZmPHdHi9aqXKP5SqPCfoBPCCwyw1MB2C"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 170,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 176,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/GWPLjamb5ZxrGbTsYNWW7V3p1pAMryZSfaPFTdaEsWgC"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 191,
+      "length": 7
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 199,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/7oFfdxSkLazHFBZz1MMbmZUyBvGQMvjmSijGB8HJcWp"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 211,
+      "length": 9
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 221,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/2kv6hkaAiJ9vC7XHL8PfZxELcFeKJW9o8zx3XL155gM3"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 236,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 242,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/4PoAsh3VoSGDBps6Nxpfs3XNscqf7kLaYQb1dxK4f8SA"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 254,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 263,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/5j4h9Sbi9ZwJ6ofbPkuHWqgpG6nxdrzXX6Mzk1EXCTy8"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 280,
+      "length": 9
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 290,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/UKSPrYDU4veB4cAfV9HkzNg9gNP1jsoch8oySMG9tcJ"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 307,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 316,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/E9bBxD7UnrPNdiN7VqaPmrQ1uhVHXHoQoiLQ1usdSccS"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 333,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 339,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/HwWjEoJCGBHTrqDsEAVTMVkg1Am8kjqRK6P88vbW3mZ7"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 359,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 368,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/8wB1xunjCBgLQQaxMQQVmiNfCetvozW9t2U4waSc79EJ"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 388,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 394,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/L9mxk7t4hvMmDPoSTtcAYnJk86apFrhbYYdB7ZredjJ"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 414,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 419,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/AiqvNvDmJrFDszLVy22SfjGoAq21W1vBmKHgspGhwEPQ"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 436,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 442,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/2RGPRAP4SiheEZFwNmcrcscARE9eARMfzngDS57ecTYn"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 457,
+      "length": 7
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 465,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/8Vnm5KtT1bkU9ASs4XhMd7N1B7xbUhGZLM6DmnqGmF7T"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 477,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 488,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/GRk5Zr5LbnwLsDa45PSKc81DmN9YcMGE5CirxUjTHkrL"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 503,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 515,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/6ncxdKB7sAMKLzs8zkUK55pKHmec3pNHRAgUHaMgMBTU"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 530,
+      "length": 7
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 538,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/4QUA7i6aNJWti6qfF6oQ6GiQ7QWttZR6jsCttNod2368"
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 553,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 559,
+      "length": 8,
+      "url": "https://dexscreener.com/solana/54cKmzhER279qqH4GjDPUpqfm8QtqMDuzxaCnQFCaDnY"
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 578,
+      "length": 12
+    }
+  ],
+  "views": 351,
+  "forwards": 5,
+  "replies": null,
+  "edit_date": "2025-08-04T06:14:29+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 6,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:10.100620+00:00",
+  "event_type": "after_23-42"
+}

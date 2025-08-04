@@ -1,0 +1,146 @@
+{
+  "_": "Message",
+  "id": 11431,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-01T08:57:17+00:00",
+  "message": "🔴 سطح ریسک: زیاد\n▫️ نماد: #PHI\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.00171\n🔗 شبکه: solana\n🕰️ سن: 22 روز\n📊 مارکت‌کپ: نامشخص\n🏦 شاخص نامشخص :FDV\n💧 نقدینگی: $182.12K\n💰 حجم روزانه: $1.19M\n🏛️ صرافی: PumpSwap\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %23.019 +\n🟩 ۶ ساعت: %2.310 +\n🟩 ۱ ساعت: %18.088006 +\n🟥 ۵ دقیقه: %4.194 -\n\n\n📄 آدرس کانترکت:\nC19J3fcXX9otmTjPuGNdZMQdfRG6SRhbnJv8EJnRpump\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": false,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": {
+    "_": "MessageMediaPhoto",
+    "spoiler": false,
+    "photo": {
+      "_": "Photo",
+      "id": 5794359135612029849,
+      "access_hash": 4996767327626532197,
+      "file_reference": "<bytes removed>",
+      "date": "2025-08-01T08:57:32+00:00",
+      "sizes": [
+        {
+          "_": "PhotoStrippedSize",
+          "type": "i",
+          "bytes": "<bytes removed>"
+        },
+        {
+          "_": "PhotoSize",
+          "type": "m",
+          "w": 320,
+          "h": 240,
+          "size": 14879
+        },
+        {
+          "_": "PhotoSizeProgressive",
+          "type": "x",
+          "w": 800,
+          "h": 600,
+          "sizes": [
+            5075,
+            15605,
+            28051,
+            37870,
+            58838
+          ]
+        }
+      ],
+      "dc_id": 4,
+      "has_stickers": false,
+      "video_sizes": []
+    },
+    "ttl_seconds": null
+  },
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 21,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 27,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 36,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 49,
+      "length": 258
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 312,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 326,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 375,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/2RKZJaD7sSues6YxoujsafcBYjxW6t4h9AVgiRWyDjdw"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 408,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_C19J3fcXX9otmTjPuGNdZMQdfRG6SRhbnJv8EJnRpump"
+    }
+  ],
+  "views": 541,
+  "forwards": 3,
+  "replies": null,
+  "edit_date": "2025-08-01T09:01:55+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 8,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:36.030041+00:00",
+  "event_type": "after_23-42"
+}

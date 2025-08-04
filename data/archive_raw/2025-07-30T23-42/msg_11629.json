@@ -1,0 +1,105 @@
+{
+  "_": "Message",
+  "id": 11629,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-03T19:20:06+00:00",
+  "message": "🔴 سطح ریسک: زیاد\n▫️ نماد: #FARTLESS\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.00274\n🔗 شبکه: solana\n🕰️ سن: 12 ساعت\n📊 مارکت‌کپ: $2.75M\n🏦 شاخص 2.75M :FDV\n💧 نقدینگی: $207.63K\n💰 حجم روزانه: $14.66M\n🏛️ صرافی: Raydium CPMM\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %4555.136 +\n🟩 ۶ ساعت: %55.925 +\n🟩 ۱ ساعت: %54.295202 +\n🟥 ۵ دقیقه: %1.627 -\n\n\n📄 آدرس کانترکت:\nFyrBf5xKg5EwKZ9pHvSpJeLLuCWBicTpm3VvZcsibonk\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 21,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 27,
+      "length": 9
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 41,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 54,
+      "length": 266
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 325,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 339,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 388,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/UKSPrYDU4veB4cAfV9HkzNg9gNP1jsoch8oySMG9tcJ"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 421,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_FyrBf5xKg5EwKZ9pHvSpJeLLuCWBicTpm3VvZcsibonk"
+    }
+  ],
+  "views": 404,
+  "forwards": 4,
+  "replies": null,
+  "edit_date": "2025-08-03T19:20:37+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 7,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:04.209500+00:00",
+  "event_type": "after_23-42"
+}

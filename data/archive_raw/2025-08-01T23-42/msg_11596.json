@@ -1,0 +1,105 @@
+{
+  "_": "Message",
+  "id": 11596,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-03T11:49:31+00:00",
+  "message": "🔴 سطح ریسک: زیاد\n▫️ نماد: #BADRUDI\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.00121\n🔗 شبکه: solana\n🕰️ سن: 19 روز\n📊 مارکت‌کپ: نامشخص\n🏦 شاخص نامشخص :FDV\n💧 نقدینگی: $155.17K\n💰 حجم روزانه: $625.45K\n🏛️ صرافی: Raydium CPMM\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %991.374 +\n🟩 ۶ ساعت: %1016.448 +\n🟩 ۱ ساعت: %425.126573 +\n🟥 ۵ دقیقه: %0.012 -\n\n\n📄 آدرس کانترکت:\n777Z92HqqGEav312yx8CfakajosBRFFUMbemyLaqbonk\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 21,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 27,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 40,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 53,
+      "length": 269
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 327,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 341,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 390,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/5j4h9Sbi9ZwJ6ofbPkuHWqgpG6nxdrzXX6Mzk1EXCTy8"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 423,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_777Z92HqqGEav312yx8CfakajosBRFFUMbemyLaqbonk"
+    }
+  ],
+  "views": 432,
+  "forwards": 3,
+  "replies": null,
+  "edit_date": "2025-08-03T13:20:10+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 3,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:33.609558+00:00",
+  "event_type": "after_23-42"
+}

@@ -1,0 +1,132 @@
+{
+  "_": "Message",
+  "id": 11536,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-02T18:16:30+00:00",
+  "message": "#IMAGINE\n\nقیمت اولیه: 0.00166\nقیمت الان: 0.0104\n\n \n🚀 سوپر پامپ: %500 + \n⏰ مدت: 1d 20h 46m 1s\n\n❗️این سود نسبت به روزهای گذشته که این رمزارز توسط ربات رصد شده، محاسبه شده است.",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": false,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": {
+    "_": "MessageReplyHeader",
+    "reply_to_scheduled": false,
+    "forum_topic": false,
+    "quote": false,
+    "reply_to_msg_id": 11415,
+    "reply_to_peer_id": null,
+    "reply_from": null,
+    "reply_media": null,
+    "reply_to_top_id": null,
+    "quote_text": null,
+    "quote_entities": [],
+    "quote_offset": null
+  },
+  "media": {
+    "_": "MessageMediaPhoto",
+    "spoiler": false,
+    "photo": {
+      "_": "Photo",
+      "id": 5796342139192462056,
+      "access_hash": -7286337777973168698,
+      "file_reference": "<bytes removed>",
+      "date": "2025-08-02T18:16:51+00:00",
+      "sizes": [
+        {
+          "_": "PhotoStrippedSize",
+          "type": "i",
+          "bytes": "<bytes removed>"
+        },
+        {
+          "_": "PhotoSize",
+          "type": "m",
+          "w": 320,
+          "h": 240,
+          "size": 14164
+        },
+        {
+          "_": "PhotoSizeProgressive",
+          "type": "x",
+          "w": 800,
+          "h": 600,
+          "sizes": [
+            4565,
+            13977,
+            25298,
+            34388,
+            54130
+          ]
+        }
+      ],
+      "dc_id": 4,
+      "has_stickers": false,
+      "video_sizes": []
+    },
+    "ttl_seconds": null
+  },
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 0,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 9,
+      "length": 39
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 49,
+      "length": 125
+    }
+  ],
+  "views": 464,
+  "forwards": 1,
+  "replies": null,
+  "edit_date": "2025-08-02T18:16:51+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 11,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:33.609558+00:00",
+  "event_type": "after_23-42",
+  "reply_to_message": {
+    "_": "MessageEmpty",
+    "id": 11415,
+    "peer_id": null
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "_": "Message",
+  "id": 11275,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-07-29T20:18:16+00:00",
+  "message": "🔴 سطح ریسک: زیاد\n▫️ نماد: #Slopana\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.000241\n🔗 شبکه: solana\n🕰️ سن: 1 روز\n📊 مارکت‌کپ: $223.51K\n🏦 شاخص 223.52K :FDV\n💧 نقدینگی: $61.41K\n💰 حجم روزانه: $3.19M\n🏛️ صرافی: Raydium CPMM\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %52.336 +\n🟥 ۶ ساعت: %25.202 -\n🟥 ۱ ساعت: %8.647 -\n🟩 ۵ دقیقه: %9.414 +\n\n\n📄 آدرس کانترکت:\nAkdtuaKVDpsZyeZ8LvcVf4G4L3nJ1Jmd7npmF5mpbonk\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": false,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": {
+    "_": "MessageMediaPhoto",
+    "spoiler": false,
+    "photo": {
+      "_": "Photo",
+      "id": 5784921043763317101,
+      "access_hash": -5009081473713944804,
+      "file_reference": "<bytes removed>",
+      "date": "2025-07-29T20:19:10+00:00",
+      "sizes": [
+        {
+          "_": "PhotoStrippedSize",
+          "type": "i",
+          "bytes": "<bytes removed>"
+        },
+        {
+          "_": "PhotoSize",
+          "type": "m",
+          "w": 320,
+          "h": 240,
+          "size": 15614
+        },
+        {
+          "_": "PhotoSizeProgressive",
+          "type": "x",
+          "w": 800,
+          "h": 600,
+          "sizes": [
+            5407,
+            16266,
+            28445,
+            38415,
+            60134
+          ]
+        }
+      ],
+      "dc_id": 4,
+      "has_stickers": false,
+      "video_sizes": []
+    },
+    "ttl_seconds": null
+  },
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 21,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 27,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 40,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 53,
+      "length": 261
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 319,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 333,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 382,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/BPp7mbBLDe3UwXmeWKnwm6CnAdAwVS746auJNmjtArjw"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 415,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_AkdtuaKVDpsZyeZ8LvcVf4G4L3nJ1Jmd7npmF5mpbonk"
+    }
+  ],
+  "views": 371,
+  "forwards": 4,
+  "replies": null,
+  "edit_date": "2025-07-29T20:19:55+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 4,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "👍"
+        },
+        "count": 1,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:38.622072+00:00",
+  "event_type": "after_23-42"
+}

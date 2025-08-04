@@ -1,0 +1,164 @@
+{
+  "_": "Message",
+  "id": 11394,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-07-31T17:52:55+00:00",
+  "message": "🟢 سطح ریسک: کم\n▫️ نماد: #KORI\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.0188\n🔗 شبکه: solana\n🕰️ سن: 2 ماه\n📊 مارکت‌کپ: نامشخص\n🏦 شاخص نامشخص :FDV\n💧 نقدینگی: $1.14M\n💰 حجم روزانه: $2.31M\n🏛️ صرافی: Raydium CPMM\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %10.619 +\n🟩 ۶ ساعت: %5.961 +\n🟩 ۱ ساعت: %4.625867 +\n🟥 ۵ دقیقه: %0.798 -\n\n\n📄 آدرس کانترکت:\nHtTYHz1Kf3rrQo6AqDLmss7gq5WrkWAaXn3tupUZbonk\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": false,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": {
+    "_": "MessageMediaPhoto",
+    "spoiler": false,
+    "photo": {
+      "_": "Photo",
+      "id": 5792123102623289965,
+      "access_hash": -5684668848598964084,
+      "file_reference": "<bytes removed>",
+      "date": "2025-07-31T17:53:07+00:00",
+      "sizes": [
+        {
+          "_": "PhotoStrippedSize",
+          "type": "i",
+          "bytes": "<bytes removed>"
+        },
+        {
+          "_": "PhotoSize",
+          "type": "m",
+          "w": 320,
+          "h": 240,
+          "size": 15141
+        },
+        {
+          "_": "PhotoSizeProgressive",
+          "type": "x",
+          "w": 800,
+          "h": 600,
+          "sizes": [
+            4933,
+            15431,
+            27676,
+            37167,
+            58574
+          ]
+        }
+      ],
+      "dc_id": 4,
+      "has_stickers": false,
+      "video_sizes": []
+    },
+    "ttl_seconds": null
+  },
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 19,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 25,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 35,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 48,
+      "length": 257
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 310,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 324,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 373,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/J28smrHeDLYHPZCJLVHExsiMifEDswFHobHpEQrYHdjL"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 406,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_HtTYHz1Kf3rrQo6AqDLmss7gq5WrkWAaXn3tupUZbonk"
+    }
+  ],
+  "views": 498,
+  "forwards": 3,
+  "replies": null,
+  "edit_date": "2025-07-31T17:55:28+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 5,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "👍"
+        },
+        "count": 2,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "🐳"
+        },
+        "count": 1,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:10.100620+00:00",
+  "event_type": "after_23-42"
+}

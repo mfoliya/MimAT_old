@@ -1,0 +1,105 @@
+{
+  "_": "Message",
+  "id": 11551,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-02T20:28:18+00:00",
+  "message": "🔴 سطح ریسک: زیاد\n▫️ نماد: #mcap\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.000389\n🔗 شبکه: solana\n🕰️ سن: 5 روز\n📊 مارکت‌کپ: نامشخص\n🏦 شاخص نامشخص :FDV\n💧 نقدینگی: $74.44K\n💰 حجم روزانه: $1.02M\n🏛️ صرافی: Raydium CPMM\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %19.882 +\n🟥 ۶ ساعت: %14.369 -\n🟩 ۱ ساعت: %30.042212 +\n🟩 ۵ دقیقه: %1.286 +\n\n\n📄 آدرس کانترکت:\nHTJjDuxxnxHGoKTiTYLMFQ59gFjSBS3bXiCWJML6bonk\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 21,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 27,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 37,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 50,
+      "length": 262
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 317,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 331,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 380,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/8dfgrJBLqbnyfitUML6K43sxBKtz3xh3nx6mRYs6rEK7"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 413,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_HTJjDuxxnxHGoKTiTYLMFQ59gFjSBS3bXiCWJML6bonk"
+    }
+  ],
+  "views": 468,
+  "forwards": 3,
+  "replies": null,
+  "edit_date": "2025-08-02T20:28:45+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 7,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:38.622072+00:00",
+  "event_type": "after_23-42"
+}

@@ -1,0 +1,146 @@
+{
+  "_": "Message",
+  "id": 11410,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-07-31T20:18:09+00:00",
+  "message": "🔴 سطح ریسک: زیاد\n▫️ نماد: #BONKPUTER\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.00049\n🔗 شبکه: solana\n🕰️ سن: 22 ساعت\n📊 مارکت‌کپ: $71.18K\n🏦 شاخص 71.18K :FDV\n💧 نقدینگی: $92.88K\n💰 حجم روزانه: $6.69M\n🏛️ صرافی: نامشخص\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %512.635 +\n🟥 ۶ ساعت: %63.413 -\n🟩 ۱ ساعت: %9.829887 +\n🟩 ۵ دقیقه: %2.407 +\n\n\n📄 آدرس کانترکت:\n9B1WxNvqrkYwhSdZNxSjF3i2vfbo4gvUEUJ1xFCCbonk\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": false,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": {
+    "_": "MessageMediaPhoto",
+    "spoiler": false,
+    "photo": {
+      "_": "Photo",
+      "id": 5792123102623290048,
+      "access_hash": -6448798970688530950,
+      "file_reference": "<bytes removed>",
+      "date": "2025-07-31T20:18:39+00:00",
+      "sizes": [
+        {
+          "_": "PhotoStrippedSize",
+          "type": "i",
+          "bytes": "<bytes removed>"
+        },
+        {
+          "_": "PhotoSize",
+          "type": "m",
+          "w": 320,
+          "h": 240,
+          "size": 15261
+        },
+        {
+          "_": "PhotoSizeProgressive",
+          "type": "x",
+          "w": 800,
+          "h": 600,
+          "sizes": [
+            5087,
+            16347,
+            28735,
+            38850,
+            61410
+          ]
+        }
+      ],
+      "dc_id": 4,
+      "has_stickers": false,
+      "video_sizes": []
+    },
+    "ttl_seconds": null
+  },
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 21,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 27,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 42,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 55,
+      "length": 258
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 318,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 332,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 381,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/59R7JHq2JEttxUKbJ9RVz2gFCGjSwKFvHc5SQ1cktboQ"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 414,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_9B1WxNvqrkYwhSdZNxSjF3i2vfbo4gvUEUJ1xFCCbonk"
+    }
+  ],
+  "views": 477,
+  "forwards": 2,
+  "replies": null,
+  "edit_date": "2025-07-31T20:20:51+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 4,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:04.209500+00:00",
+  "event_type": "after_23-42"
+}
