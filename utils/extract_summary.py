@@ -1,30 +1,43 @@
 # utils/extract_summary.py
+
 import re
 
 def extract_summary(text: str) -> str:
-    summary_lines = []
+    summary = []
 
-    # سطح ریسک
-    risk_match = re.search(r"(🟢|🟡|🔴)\s*سطح ریسک.*", text)
-    if risk_match:
-        summary_lines.append(risk_match.group(0))
-
-    # نماد (با # یا Bold یا ایتالیک)
-    symbol_match = re.search(r"(#|[*_])([A-Za-z0-9]{2,20})", text)
+    # نماد
+    symbol_match = re.search(r"#([A-Za-z0-9_]{2,10})", text)
     if symbol_match:
-        summary_lines.append(f"▫️ نماد: {symbol_match.group(0)}")
+        summary.append(f"▫️ نماد: #{symbol_match.group(1).upper()}")
 
     # قیمت
-    price_match = re.search(r"(قیمت|🏷️ قیمت):?\s*[\d.]+", text)
+    price_match = re.search(r"قیمت[:：]?\s*([0-9.]+)", text)
     if price_match:
-        summary_lines.append(price_match.group(0))
+        summary.append(f"🏷️ قیمت: {price_match.group(1)}")
 
-    # لینک معامله در GMGN
-    if "gmgn" in text.lower():
-        summary_lines.append("📊 معامله در GMGN")
+    # شبکه
+    net_match = re.search(r"شبکه[:：]?\s*([^\n]+)", text)
+    if net_match:
+        summary.append(f"🔗 شبکه: {net_match.group(1).strip()}")
 
-    # در صورت نبود اطلاعات خاص
-    if not summary_lines:
-        return text.strip().splitlines()[0][:50]
+    # نقدینگی
+    liq_match = re.search(r"نقدینگی[:：]?\s*\$?([0-9.,KMB]+)", text)
+    if liq_match:
+        summary.append(f"💧 نقدینگی: {liq_match.group(1)}")
 
-    return "\n".join(summary_lines)
+    # حجم روزانه
+    vol_match = re.search(r"حجم روزانه[:：]?\s*\$?([0-9.,KMB]+)", text)
+    if vol_match:
+        summary.append(f"💰 حجم: {vol_match.group(1)}")
+
+    # صرافی
+    ex_match = re.search(r"صرافی[:：]?\s*([^\n]+)", text)
+    if ex_match:
+        summary.append(f"🏛️ صرافی: {ex_match.group(1).strip()}")
+
+    # آدرس کانترکت
+    contract_match = re.search(r"آدرس کانترکت[:：]?\s*([A-Za-z0-9]{25,})", text)
+    if contract_match:
+        summary.append("📄 Contract: ...")  # نمایش کامل در ذخیره تحلیل
+
+    return "\n".join(summary) if summary else None

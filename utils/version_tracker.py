@@ -1,70 +1,50 @@
 # utils/version_tracker.py
 
 """
-مقایسه نسخه‌های مختلف واچ‌لیست و تشخیص تغییرات مهم
+🔄 مقایسه نسخه‌های واچ‌لیست
+✅ وظایف:
+    - بررسی تفاوت توکن‌ها، تاریخ و وضعیت‌ها
+    - تشخیص نسخه جدید یا تکراری بودن
+    - بازگرداندن خلاصه‌ای از تفاوت‌ها
 """
 
-from typing import Dict, List
-
-
-def extract_token_map(watchlist: Dict) -> Dict[str, Dict]:
-    """
-    ساخت دیکشنری با کلید: نام توکن
-    """
-    token_map = {}
-    for token in watchlist.get("tokens", []):
-        name = token.get("name", "").upper().strip()
-        if name:
-            token_map[name] = {
-                "status": token.get("status", "").lower(),
-                "flags": sorted([f.strip() for f in token.get("flags", []) if f.strip()])
-            }
-    return token_map
-
-
-def compare_watchlists(old_watchlist: Dict, new_watchlist: Dict) -> Dict:
-    """
-    مقایسه دو واچ‌لیست ساختاریافته و ارائه تغییرات محتوایی
-    """
-    old_map = extract_token_map(old_watchlist)
-    new_map = extract_token_map(new_watchlist)
+def compare_watchlists(old_data: dict, new_data: dict) -> dict:
+    old_tokens = {item['name']: item for item in old_data.get("tokens", [])}
+    new_tokens = {item['name']: item for item in new_data.get("tokens", [])}
 
     added = []
     removed = []
     changed = []
 
-    for name in new_map:
-        if name not in old_map:
+    for name in new_tokens:
+        if name not in old_tokens:
             added.append(name)
-        else:
-            old_token = old_map[name]
-            new_token = new_map[name]
-            if old_token != new_token:
-                changed.append(name)
+        elif old_tokens[name] != new_tokens[name]:
+            changed.append(name)
 
-    for name in old_map:
-        if name not in new_map:
+    for name in old_tokens:
+        if name not in new_tokens:
             removed.append(name)
 
     is_new_version = bool(added or removed or changed)
 
     return {
         "is_new_version": is_new_version,
-        "added_tokens": added,
-        "removed_tokens": removed,
-        "changed_flags": changed
+        "added": added,
+        "removed": removed,
+        "changed": changed,
+        "old_count": len(old_tokens),
+        "new_count": len(new_tokens)
     }
 
 
-# 🧪 تست دستی مستقل
+# 🧪 تست سریع
 if __name__ == "__main__":
     import json
 
-    with open("data/watchlists/watchlist_1403-05-10.json", "r", encoding="utf-8") as f1, \
-         open("data/watchlists/watchlist_1403-05-11.json", "r", encoding="utf-8") as f2:
-        w1 = json.load(f1)
-        w2 = json.load(f2)
+    with open("data/watchlists/latest.json", "r", encoding="utf-8") as f1, open("data/watchlists/test.json", "r", encoding="utf-8") as f2:
+        old_data = json.load(f1)
+        new_data = json.load(f2)
 
-        diff = compare_watchlists(w1, w2)
-        print("📊 نتیجه مقایسه:")
-        print(json.dumps(diff, ensure_ascii=False, indent=2))
+    diffs = compare_watchlists(old_data, new_data)
+    print(json.dumps(diffs, ensure_ascii=False, indent=2))

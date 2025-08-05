@@ -17,21 +17,14 @@ os.makedirs(os.path.dirname(CSV_LOG_PATH), exist_ok=True)
 
 # -------------------------------
 # 📝 ثبت پیام در لاگ message_log.jsonl (ساختار کامل)
-def log_message(entry: dict):
-    """
-    entry = {
-        "msg_id": int,
-        "msg_type": str,
-        "event_type": str,
-        "timestamp": str (ISO),
-        "token_name": str or None,
-        "summary": str or None,
-        "has_contract": bool,
-        "gmgn_link": str or None
-    }
-    """
+def log_message(entry):
+    if not isinstance(entry, dict):
+        print("❌ log_message: entry دیکشنری نیست:", entry)
+        return
+
     with open(JSONL_LOG_PATH, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
     print(f"📝 لاگ ثبت شد: {entry.get('msg_id')} / {entry.get('msg_type')}")
 
 # -------------------------------
@@ -61,8 +54,3 @@ def log_daily_status():
         writer.writerow(row)
 
     print(f"📆 وضعیت روزانه واچ‌لیست ثبت شد: {row}")
-
-# -------------------------------
-# تست دستی اجرای وضعیت روزانه
-if __name__ == "__main__":
-    log_daily_status()

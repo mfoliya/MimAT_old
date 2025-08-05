@@ -1,5 +1,4 @@
 # scripts/test_pinned_live.py
-# اجرای زنده بررسی پیام پین‌شده از کانال
 
 import asyncio
 import json
