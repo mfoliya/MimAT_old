@@ -36,7 +36,7 @@ def build_status_section():
     latest_status = state.get("expected_watchlist_window", {}).get("status", "unknown")
     received_at = state.get("latest_watchlist", {}).get("received_at", "-")
 
-    section = f"""## 📊 وضعیت سیستم – {datetime.now().strftime('%Y-%m-%d %H:%M')}
+    section = f"""## 📊 وضعیت سیستم – {datetime.utcnow().strftime('%Y-%m-%d %H:%M')}  <!-- ✅ UTC -->
 
 - پیام‌های پردازش‌شده: **{count_msgs}**
 - آخرین واچ‌لیست دریافت‌شده: **{latest_watchlist}**

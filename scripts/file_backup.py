@@ -1,5 +1,3 @@
-# scripts/file_backup.py
-
 """
 📦 اسکریپت: file_backup.py
 📌 شرح: پشتیبان‌گیری ساختارمند از فایل‌های حساس پروژه
@@ -23,7 +21,7 @@ FOLDER_TO_BACKUP = [
 ]
 
 # مسیر خروجی
-now_str = datetime.now().strftime("%Y%m%d_%H%M%S")
+now_str = datetime.utcnow().strftime("%Y%m%d_%H%M%S")  # ✅ استفاده از UTC
 backup_dir = os.path.join("backups", now_str)
 os.makedirs(backup_dir, exist_ok=True)
 

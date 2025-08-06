@@ -1,55 +1,57 @@
 # utils/extract_watchlist_structured.py
-# 📦 تبدیل پیام واچ‌لیست به ساختار JSON قابل‌استفاده برای تحلیل
 
 import re
+from utils.date_converter import convert_persian_date_to_gregorian  # ماژول جداگانه برای تبدیل تاریخ شمسی به میلادی
 
-def extract_watchlist_items(text: str):
-    """
-    ورودی: متن پیام واچ‌لیست (str)
-    خروجی: لیست دیکشنری‌های ساختاریافته (list of dict)
-    
-    نمونه خروجی:
-    [
-      {"symbol": "TROLL", "status": "green", "warning": True, "gain_percent": None},
-      {"symbol": "IMAGINE", "status": "red", "warning": False, "gain_percent": 150},
-      ...
-    ]
-    """
+def extract_watchlist_items(text: str, msg_id: int) -> dict:
     result = []
     lines = text.strip().splitlines()
+
+    # 🔍 تشخیص تاریخ شمسی از خط اول پیام
+    date = "UNKNOWN"
+    header_match = re.search(r"\((.*?)\)", text)
+    if header_match:
+        persian_date = header_match.group(1)
+        date = convert_persian_date_to_gregorian(persian_date)
 
     for line in lines:
         if "#" not in line:
             continue
 
-        # تشخیص وضعیت رنگی
-        color = "unknown"
+        # ریسک براساس رنگ
+        risk = None
         if "🟢" in line:
-            color = "green"
+            risk = "low"
         elif "🟡" in line:
-            color = "yellow"
+            risk = "medium"
         elif "🔴" in line:
-            color = "red"
+            risk = "high"
 
         # استخراج نماد
-        symbol_match = re.search(r"#([A-Za-z0-9_]+)", line)
-        if not symbol_match:
+        token_match = re.search(r"#([A-Za-z0-9_]+)", line)
+        if not token_match:
             continue
-        symbol = symbol_match.group(1).upper()
+        token = token_match.group(1).upper()
 
-        # تشخیص هشدار ❗️
-        warning = "❗️" in line
+        # استخراج تگ‌ها
+        tags = []
+        for tag in ["✅", "❗️", "⚠️"]:
+            found = re.findall(rf"{re.escape(tag)}\d*%?", line)
+            tags.extend(found)
 
-        # تشخیص درصد سود ✅
-        gain_match = re.search(r"✅(\d+)%", line)
-        gain_percent = int(gain_match.group(1)) if gain_match else None
+        # استخراج لینک Dexscreener
+        link_match = re.search(r"\((https://dexscreener.com[^\s)]+)\)", line)
+        link = link_match.group(1) if link_match else None
 
-        # افزودن به خروجی
         result.append({
-            "symbol": symbol,
-            "status": color,
-            "warning": warning,
-            "gain_percent": gain_percent
+            "token": token,
+            "risk_level": risk,
+            "tags": tags,
+            "link": link
         })
 
-    return result
+    return {
+        "tokens": result,
+        "date": date,
+        "source_msg_id": msg_id
+    }

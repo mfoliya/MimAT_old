@@ -5,36 +5,326 @@
     "status": "received"
   },
   "latest_watchlist": {
-    "date": "1403-05-12",
-    "received_at": "2025-08-03T08:40:40.911003",
+    "date": "2025-08-06",
+    "message_id": 11787,
+    "received_at": "2025-08-06T19:45:19.531724",
     "status": "received",
-    "token_count": 3,
+    "token_count": 38,
     "data": {
-      "date": "1403-05-12",
-      "network": "Solana",
       "tokens": [
         {
-          "name": "ZORO",
-          "status": "green",
-          "flags": [
-            "🚀",
-            "🔒"
-          ]
+          "token": "HOUSE",
+          "risk_level": "low",
+          "tags": [
+            "✅50%"
+          ],
+          "link": null
         },
         {
-          "name": "PEPI",
-          "status": "yellow",
-          "flags": [
-            "👀"
-          ]
+          "token": "CHILLHOUSE",
+          "risk_level": "low",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
         },
         {
-          "name": "KORI",
-          "status": "green",
-          "flags": []
+          "token": "TROLL",
+          "risk_level": "low",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "NEET",
+          "risk_level": "low",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "GOR",
+          "risk_level": "low",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "RFC",
+          "risk_level": "low",
+          "tags": [],
+          "link": null
+        },
+        {
+          "token": "TETSUO",
+          "risk_level": "low",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "USDUC",
+          "risk_level": "low",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "LIZARD",
+          "risk_level": "medium",
+          "tags": [
+            "✅100%"
+          ],
+          "link": null
+        },
+        {
+          "token": "SPARK",
+          "risk_level": "medium",
+          "tags": [
+            "✅100%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "BIGBALLS",
+          "risk_level": "medium",
+          "tags": [
+            "✅50%",
+            "⚠️"
+          ],
+          "link": null
+        },
+        {
+          "token": "BLOB",
+          "risk_level": "medium",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "BUCKY",
+          "risk_level": "medium",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "CUPSEY",
+          "risk_level": "medium",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "MASK",
+          "risk_level": "medium",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "BUNDLE",
+          "risk_level": "medium",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "TOKABU",
+          "risk_level": "medium",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "WIZARD",
+          "risk_level": "medium",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "MEMECOIN",
+          "risk_level": "medium",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "MEMECOIN",
+          "risk_level": "medium",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "RETIRE",
+          "risk_level": "medium",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "BIAO",
+          "risk_level": "high",
+          "tags": [
+            "✅100%"
+          ],
+          "link": null
+        },
+        {
+          "token": "WOF",
+          "risk_level": "high",
+          "tags": [
+            "✅50%"
+          ],
+          "link": null
+        },
+        {
+          "token": "BOSS",
+          "risk_level": "high",
+          "tags": [
+            "✅20%"
+          ],
+          "link": null
+        },
+        {
+          "token": "SLOP",
+          "risk_level": "high",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "SSX",
+          "risk_level": "high",
+          "tags": [
+            "✅20%"
+          ],
+          "link": null
+        },
+        {
+          "token": "TROLLHOUSE",
+          "risk_level": "high",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "USEFUL",
+          "risk_level": "high",
+          "tags": [
+            "✅20%",
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "BABY",
+          "risk_level": "high",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "BRAP",
+          "risk_level": "high",
+          "tags": [
+            "❗️",
+            "⚠️"
+          ],
+          "link": null
+        },
+        {
+          "token": "DEBT",
+          "risk_level": "high",
+          "tags": [],
+          "link": null
+        },
+        {
+          "token": "PORK",
+          "risk_level": "high",
+          "tags": [
+            "❗️",
+            "⚠️"
+          ],
+          "link": null
+        },
+        {
+          "token": "TRASH",
+          "risk_level": "high",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "DOLLO",
+          "risk_level": "high",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "LMEOW",
+          "risk_level": "high",
+          "tags": [],
+          "link": null
+        },
+        {
+          "token": "MCAP",
+          "risk_level": "high",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "POOP",
+          "risk_level": "high",
+          "tags": [
+            "❗️"
+          ],
+          "link": null
+        },
+        {
+          "token": "SOLAMI",
+          "risk_level": "high",
+          "tags": [],
+          "link": null
         }
       ],
-      "winrate": "57%"
+      "date": "2025-08-06",
+      "source_msg_id": 11787
     }
   }
 }

@@ -1,3 +1,4 @@
+# core/state_manager.py
 import os
 import json
 from datetime import datetime
@@ -55,5 +56,5 @@ def mark_watchlist_missed():
 # تست سریع در اجرای مستقیم
 if __name__ == "__main__":
     print("🔄 وضعیت فعلی:", load_state())
-    mark_watchlist_received(datetime.now().strftime("%Y-%m-%d %H:%M"))
+    mark_watchlist_received(datetime.utcnow().strftime("%Y-%m-%d %H:%M"))  # ✅ اصلاح شده
     print("✅ واچ‌لیست دریافت شد و وضعیت ذخیره شد.")
