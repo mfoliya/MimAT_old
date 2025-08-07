@@ -1,0 +1,101 @@
+{
+  "tokens": [
+    {
+      "token": "CHILLHOUSE",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "HOUSE",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "RFC",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "TETSUO",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "TROLL",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "BOSS",
+      "risk_level": "medium",
+      "tags": [
+        "✅500%"
+      ],
+      "link": null
+    },
+    {
+      "token": "BIGBALLS",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "CUPSEY",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "LIZARD",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "BIAO",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "GPT5",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "SSX",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WOF",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "SOLAMI",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    }
+  ],
+  "date": "2025-08-07",
+  "source_msg_id": 11866
+}
