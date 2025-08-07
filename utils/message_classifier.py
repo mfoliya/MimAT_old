@@ -1,5 +1,3 @@
-# utils/message_classifier.py
-
 """
 📦 ماژول: message_classifier.py
 📌 وظیفه: تشخیص نوع پیام دریافتی از کانال میم‌کوین‌یاب
@@ -7,7 +5,7 @@
 📤 خروجی: یکی از موارد زیر:
     - watchlist
     - token_analysis
-    - signal
+    - pump_signal
     - pump_report
     - watchlist_report
     - unknown
@@ -28,25 +26,25 @@ def is_watchlist_performance_report(text: str, reply_to_pinned: bool = False) ->
         "total:" in text.lower() or
         re.search(r"#\w+\s+\d+%", text) is not None
     )
-    return conditions_met and reply_to_pinned
+    return conditions_met or reply_to_pinned
 
 
 def classify_message(text: str, reply_to_pinned: bool = False) -> str:
     """
     طبقه‌بندی نوع پیام بر اساس محتوای آن
     """
-    text = text.lower()
+    text_lower = text.lower()
 
     if "واچ‌لیست امروز" in text or "🔍 واچ‌لیست" in text:
         return "watchlist"
 
-    if "آدرس کانترکت" in text and "gmgn" in text:
-        return "signal"
+    if "آدرس کانترکت" in text or "📊 معامله در GMGN" in text:
+        return "pump_signal"
 
     if "قیمت اولیه" in text and "قیمت الان" in text:
         return "pump_report"
 
-    if "سطح ریسک" in text and "📈" in text and "📊" in text:
+    if "سطح ریسک" in text and ("📈" in text or "📊" in text):
         return "token_analysis"
 
     if is_watchlist_performance_report(text, reply_to_pinned=reply_to_pinned):
@@ -55,6 +53,6 @@ def classify_message(text: str, reply_to_pinned: bool = False) -> str:
     return "unknown"
 
 
-# ⬇️ برای سازگاری با ایمپورت در فایل‌های دیگر
+# برای سازگاری با ماژول‌های قدیمی بدون reply context
 def classify_message_type(text: str) -> str:
-    return classify_message(text)
+    return classify_message(text, reply_to_pinned=False)

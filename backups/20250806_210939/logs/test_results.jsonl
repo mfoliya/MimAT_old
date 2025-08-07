@@ -1,0 +1,5 @@
+{"file": "analysis_sample.txt", "timestamp": "2025-08-04T05:07:52.480644", "type": "unknown", "summary": "▫️ نماد: #MASK\nقیمت: 0.0122", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-04T05:07:52.482063", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-04T05:07:52.482447", "type": "unknown", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-04T05:07:52.483012", "type": "unknown", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📊 معامله در GMGN", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-04T05:07:52.483516", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}

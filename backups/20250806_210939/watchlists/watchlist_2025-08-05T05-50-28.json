@@ -1,0 +1,131 @@
+{
+  "date": "2025-08-05T05-50-28",
+  "tokens": [
+    {
+      "symbol": "CHILLHOUSE",
+      "status": "green",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "GOR",
+      "status": "green",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "TROLL",
+      "status": "green",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "USDUC",
+      "status": "green",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "CT",
+      "status": "yellow",
+      "warning": false,
+      "gain_percent": 50
+    },
+    {
+      "symbol": "BUCKY",
+      "status": "yellow",
+      "warning": false,
+      "gain_percent": 20
+    },
+    {
+      "symbol": "WATER",
+      "status": "yellow",
+      "warning": false,
+      "gain_percent": 20
+    },
+    {
+      "symbol": "DARWIN",
+      "status": "yellow",
+      "warning": true,
+      "gain_percent": null
+    },
+    {
+      "symbol": "FARTLESS",
+      "status": "yellow",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "WIZARD",
+      "status": "yellow",
+      "warning": true,
+      "gain_percent": null
+    },
+    {
+      "symbol": "RETIRE",
+      "status": "yellow",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "TISM",
+      "status": "red",
+      "warning": false,
+      "gain_percent": 50
+    },
+    {
+      "symbol": "BADRUDI",
+      "status": "red",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "GENES",
+      "status": "red",
+      "warning": true,
+      "gain_percent": null
+    },
+    {
+      "symbol": "IMAGINE",
+      "status": "red",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "RAGEGUY",
+      "status": "red",
+      "warning": true,
+      "gain_percent": null
+    },
+    {
+      "symbol": "RUGPROOF",
+      "status": "red",
+      "warning": true,
+      "gain_percent": null
+    },
+    {
+      "symbol": "TROLLHOUSE",
+      "status": "red",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "USEFUL",
+      "status": "red",
+      "warning": false,
+      "gain_percent": null
+    },
+    {
+      "symbol": "WOJAK",
+      "status": "red",
+      "warning": true,
+      "gain_percent": null
+    },
+    {
+      "symbol": "NOTHING",
+      "status": "red",
+      "warning": false,
+      "gain_percent": null
+    }
+  ]
+}
