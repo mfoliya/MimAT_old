@@ -1,0 +1,132 @@
+{
+  "_": "Message",
+  "id": 11531,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-02T17:14:07+00:00",
+  "message": "#DETECTIVE\n\nقیمت اولیه: 0.00254\nقیمت الان: 0.00381\n\n \n🔥 پامپ: %50 + \n⏰ مدت: 17h 49m 54s",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": false,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": {
+    "_": "MessageReplyHeader",
+    "reply_to_scheduled": false,
+    "forum_topic": false,
+    "quote": false,
+    "reply_to_msg_id": 11484,
+    "reply_to_peer_id": null,
+    "reply_from": null,
+    "reply_media": null,
+    "reply_to_top_id": null,
+    "quote_text": null,
+    "quote_entities": [],
+    "quote_offset": null
+  },
+  "media": {
+    "_": "MessageMediaPhoto",
+    "spoiler": false,
+    "photo": {
+      "_": "Photo",
+      "id": 5796342139192462019,
+      "access_hash": 5650170527692642919,
+      "file_reference": "<bytes removed>",
+      "date": "2025-08-02T17:14:23+00:00",
+      "sizes": [
+        {
+          "_": "PhotoStrippedSize",
+          "type": "i",
+          "bytes": "<bytes removed>"
+        },
+        {
+          "_": "PhotoSize",
+          "type": "m",
+          "w": 320,
+          "h": 240,
+          "size": 14520
+        },
+        {
+          "_": "PhotoSizeProgressive",
+          "type": "x",
+          "w": 800,
+          "h": 600,
+          "sizes": [
+            4875,
+            14744,
+            26797,
+            36234,
+            57217
+          ]
+        }
+      ],
+      "dc_id": 4,
+      "has_stickers": false,
+      "video_sizes": []
+    },
+    "ttl_seconds": null
+  },
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 0,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 11,
+      "length": 40
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 52,
+      "length": 36
+    }
+  ],
+  "views": 466,
+  "forwards": 0,
+  "replies": null,
+  "edit_date": "2025-08-02T17:14:27+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 7,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:36.030041+00:00",
+  "event_type": "after_23-42",
+  "reply_to_message": {
+    "_": "MessageEmpty",
+    "id": 11484,
+    "peer_id": null
+  }
+}

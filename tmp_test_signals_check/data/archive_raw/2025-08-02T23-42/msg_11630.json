@@ -1,0 +1,194 @@
+{
+  "_": "Message",
+  "id": 11630,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-03T20:15:34+00:00",
+  "message": "🎯 فرصت‌های سودده واچ‌لیست\n\n\n🗓 یک‌شنبه 12 مرداد\n⌛️ 24 ساعت اخیر\n\n#Imagine 300%\n#MULN 200%\n#Bucky 100%\n#Valentine 50%\n#WATER 50%\n#TROLL 50%\n#BABY 50%\n#BADRUDI 20%\n#MASK 20%\n#SSX 20%\n#Wof 20%\n#Wako 20%\n#MOOMOO 20%\n#MACROHARD 20%\n#COMET 20%\n#rudi 20%\n#nothing 20%\n#memecoin 20%\n#TROLLHOUSE 20%\n\n\nTOTAL: 1040%💰",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": true,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": {
+    "_": "MessageReplyHeader",
+    "reply_to_scheduled": false,
+    "forum_topic": false,
+    "quote": false,
+    "reply_to_msg_id": 11542,
+    "reply_to_peer_id": null,
+    "reply_from": null,
+    "reply_media": null,
+    "reply_to_top_id": null,
+    "quote_text": null,
+    "quote_entities": [],
+    "quote_offset": null
+  },
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 28,
+      "length": 37
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 66,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 80,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 91,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 103,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 118,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 129,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 140,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 150,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 163,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 173,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 182,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 191,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 201,
+      "length": 7
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 213,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 228,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 239,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 249,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 262,
+      "length": 9
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 276,
+      "length": 11
+    }
+  ],
+  "views": 1365,
+  "forwards": 5,
+  "replies": null,
+  "edit_date": "2025-08-03T20:16:33+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 5,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "👍"
+        },
+        "count": 1,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "🐳"
+        },
+        "count": 1,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:31.870449+00:00",
+  "event_type": "after_23-42",
+  "reply_to_message": {
+    "_": "MessageEmpty",
+    "id": 11542,
+    "peer_id": null
+  }
+}

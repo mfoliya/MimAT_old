@@ -3,3 +3,53 @@
 {"file": "pump_sample.txt", "timestamp": "2025-08-04T05:07:52.482447", "type": "unknown", "summary": "▫️ نماد: #PEPE", "skipped": false}
 {"file": "signal_sample.txt", "timestamp": "2025-08-04T05:07:52.483012", "type": "unknown", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📊 معامله در GMGN", "skipped": false}
 {"file": "watchlist_sample.txt", "timestamp": "2025-08-04T05:07:52.483516", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-07T01:11:04.641438", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-07T01:11:04.643013", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-07T01:11:04.643426", "type": "unknown", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-07T01:11:04.644117", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-07T01:11:04.644757", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-07T01:25:28.195613", "type": "unknown", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-07T01:25:28.196970", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-07T01:25:28.197197", "type": "unknown", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-07T01:25:28.197504", "type": "unknown", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-07T01:25:28.197807", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-07T01:27:28.497784", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-07T01:27:28.499064", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-07T01:27:28.499285", "type": "unknown", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-07T01:27:28.499753", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-07T01:27:28.500094", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-07T01:34:30.147290", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-07T01:34:30.148585", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-07T01:34:30.148799", "type": "pump_report", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-07T01:34:30.149032", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-07T01:34:30.149272", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-09T11:18:03.243002", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-09T11:18:03.245726", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-09T11:18:03.246591", "type": "pump_report", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-09T11:18:03.250071", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-09T11:18:03.251029", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-09T11:26:39.173847", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-09T11:26:39.175613", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-09T11:26:39.175991", "type": "pump_report", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-09T11:26:39.176540", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-09T11:26:39.177307", "type": "watchlist", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-09T11:32:28.776575", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-09T11:32:28.778035", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-09T11:32:28.778227", "type": "pump_report", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-09T11:32:28.778456", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-09T11:32:28.778683", "type": "unknown", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-09T11:44:05.666905", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-09T11:44:05.668189", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-09T11:44:05.668371", "type": "pump_report", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-09T11:44:05.668579", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-09T11:44:05.668833", "type": "unknown", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-09T12:08:40.557747", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-09T12:08:40.560142", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-09T12:08:40.560700", "type": "pump_report", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-09T12:08:40.561525", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-09T12:08:40.562763", "type": "unknown", "summary": "▫️ نماد: #FROG", "skipped": false}
+{"file": "analysis_sample.txt", "timestamp": "2025-08-09T12:08:54.966570", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122\n📄 Contract: ...", "skipped": false}
+{"file": "irrelevant_sample.txt", "timestamp": "2025-08-09T12:08:54.968245", "type": "irrelevant", "summary": null, "skipped": true}
+{"file": "pump_sample.txt", "timestamp": "2025-08-09T12:08:54.968650", "type": "pump_report", "summary": "▫️ نماد: #PEPE", "skipped": false}
+{"file": "signal_sample.txt", "timestamp": "2025-08-09T12:08:54.969330", "type": "pump_signal", "summary": "▫️ نماد: #MASK\n🏷️ قیمت: 0.0122", "skipped": false}
+{"file": "watchlist_sample.txt", "timestamp": "2025-08-09T12:08:54.970062", "type": "unknown", "summary": "▫️ نماد: #FROG", "skipped": false}

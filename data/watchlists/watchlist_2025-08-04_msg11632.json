@@ -1,0 +1,178 @@
+{
+  "tokens": [
+    {
+      "token": "ANI",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "TROLL",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BUCKY",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "VALENTINE",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "LMEOW",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "MASK",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WIZARD",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "MEMECOIN",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "RUDI",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "BADRUDI",
+      "risk_level": "high",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "FARTLESS",
+      "risk_level": "high",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "high",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "MULN",
+      "risk_level": "high",
+      "tags": [
+        "✅50%",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "NOTHING",
+      "risk_level": "high",
+      "tags": [
+        "✅50%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "COIN",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WOF",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "BABY",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BONKYO",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "MACROHARD",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TROLLHOUSE",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WHATRR",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WAKO",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    }
+  ],
+  "date": "2025-08-04",
+  "source_msg_id": 11632
+}

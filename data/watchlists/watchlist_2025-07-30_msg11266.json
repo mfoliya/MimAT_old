@@ -1,0 +1,275 @@
+{
+  "tokens": [
+    {
+      "token": "ANI",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "CHILLHOUSE",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MLG",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TOKABU",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WHATRR",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "WORTHLESS",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DARWIN",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MOMO",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MOONCAT",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "VALENTINE",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MEMECOIN",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "NEET",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "RUDI",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "high",
+      "tags": [
+        "✅300%"
+      ],
+      "link": null
+    },
+    {
+      "token": "DOGSHIT",
+      "risk_level": "high",
+      "tags": [
+        "✅100%"
+      ],
+      "link": null
+    },
+    {
+      "token": "CHAD",
+      "risk_level": "high",
+      "tags": [
+        "✅50%",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DELULU",
+      "risk_level": "high",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "SLOPANA",
+      "risk_level": "high",
+      "tags": [
+        "✅50%",
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BONKYO",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "DAD",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DOLLARCOIN",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "GENES",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "PHI",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "JOE",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BAG",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MYST",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "OPTI",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "ROCKET",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "RYS",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "SSX",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "USEFUL",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "ZBCN",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MCAP",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    }
+  ],
+  "date": "2025-07-30",
+  "source_msg_id": 11266
+}

@@ -1,0 +1,275 @@
+{
+  "tokens": [
+    {
+      "token": "TROLL",
+      "risk_level": "low",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "CHILLHOUSE",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BUCKY",
+      "risk_level": "medium",
+      "tags": [
+        "✅100%"
+      ],
+      "link": null
+    },
+    {
+      "token": "VALENTINE",
+      "risk_level": "medium",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "WATER",
+      "risk_level": "medium",
+      "tags": [
+        "✅50%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "COMET",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MASK",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "MEMECOIN",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "RUDI",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "medium",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "LMEOW",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "high",
+      "tags": [
+        "✅300%"
+      ],
+      "link": null
+    },
+    {
+      "token": "MULN",
+      "risk_level": "high",
+      "tags": [
+        "✅200%"
+      ],
+      "link": null
+    },
+    {
+      "token": "BABY",
+      "risk_level": "high",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "BADRUDI",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "MACROHARD",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MOOMOO",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "SSX",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TROLLHOUSE",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "WAKO",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "WOF",
+      "risk_level": "high",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "NOTHING",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BONKYO",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "CAPY",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "CULT",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DETECTIVE",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "FARTLESS",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "HELPFUL",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TREES",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WHATRR",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WOJAK",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "DOGSHIT",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MCAP",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    }
+  ],
+  "date": "2025-08-03",
+  "source_msg_id": 11542
+}

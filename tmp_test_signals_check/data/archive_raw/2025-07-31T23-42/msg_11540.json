@@ -1,0 +1,174 @@
+{
+  "_": "Message",
+  "id": 11540,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-02T20:15:23+00:00",
+  "message": "🎯 فرصت‌های سودده واچ‌لیست\n\n\n🗓 شنبه 11 مرداد\n⌛️ 24 ساعت اخیر\n\n#WATER 400%\n#IMAGINE 300%\n#Imagine 200%\n#mcap 100%\n#Cult 100%\n#BUNDLE 50%\n#RugProof 50%\n#DETECTIVE 50%\n#GENES 50%\n#nothing 20%\n#COMET 20%\n#PHI 20%\n#memecoin 20%\n#Bucky 20%\n#lmeow 20%\n\n\nTOTAL: 1420%💰",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": {
+    "_": "MessageReplyHeader",
+    "reply_to_scheduled": false,
+    "forum_topic": false,
+    "quote": false,
+    "reply_to_msg_id": 11462,
+    "reply_to_peer_id": null,
+    "reply_from": null,
+    "reply_media": null,
+    "reply_to_top_id": null,
+    "quote_text": null,
+    "quote_entities": [],
+    "quote_offset": null
+  },
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 28,
+      "length": 34
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 63,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 75,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 89,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 103,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 114,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 125,
+      "length": 7
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 137,
+      "length": 9
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 151,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 166,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 177,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 190,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 201,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 210,
+      "length": 9
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 224,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 235,
+      "length": 6
+    }
+  ],
+  "views": 2255,
+  "forwards": 6,
+  "replies": null,
+  "edit_date": "2025-08-02T20:15:44+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 9,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "👍"
+        },
+        "count": 1,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "🐳"
+        },
+        "count": 1,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:36.030041+00:00",
+  "event_type": "after_23-42",
+  "reply_to_message": {
+    "_": "MessageEmpty",
+    "id": 11462,
+    "peer_id": null
+  }
+}

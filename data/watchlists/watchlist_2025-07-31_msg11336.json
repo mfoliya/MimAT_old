@@ -1,0 +1,253 @@
+{
+  "tokens": [
+    {
+      "token": "CHILLHOUSE",
+      "risk_level": "low",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "TROLL",
+      "risk_level": "low",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "NEET",
+      "risk_level": "low",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "ANI",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DJI6930",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "HUSTLE",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "HOUSE",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "KORI",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "URANUS",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BUCKY",
+      "risk_level": "medium",
+      "tags": [
+        "✅100%"
+      ],
+      "link": null
+    },
+    {
+      "token": "TOKABU",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DARWIN",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "VALENTINE",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WHATRR",
+      "risk_level": "medium",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WORTHLESS",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "MEMECOIN",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "RUDI",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BONKPUTER",
+      "risk_level": "high",
+      "tags": [
+        "✅200%"
+      ],
+      "link": null
+    },
+    {
+      "token": "BONKYO",
+      "risk_level": "high",
+      "tags": [
+        "✅50%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "CHAD",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "GENES",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "OPTI",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "USEFUL",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "AI",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DELULU",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DOLLARCOIN",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "N0NOS",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "DOGSHIT",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TISM",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    }
+  ],
+  "date": "2025-07-31",
+  "source_msg_id": 11336
+}

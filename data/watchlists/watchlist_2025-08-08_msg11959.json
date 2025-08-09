@@ -1,0 +1,48 @@
+{
+  "tokens": [
+    {
+      "token": "BOSS",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "GAZA",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "NYAN",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "URANUS",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "DOLLO",
+      "risk_level": "medium",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "GROKCHAIN",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    }
+  ],
+  "date": "2025-08-08",
+  "source_msg_id": 11959
+}

@@ -1,0 +1,96 @@
+{
+  "_": "Message",
+  "id": 11391,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-07-31T15:30:52+00:00",
+  "message": "اشتراک و دسترسی اعضای عزیز لول ۳ به پلتفرم میمکوین‌یاب به مدت ۷ روز تمدید و اضافه شد، میتونید از طریق ربات @amirambitbot و دکمه \"وضعیت من\" مدت زمان باقی‌مانده اشتراکتون رو چک کنید.\n\nاین مدتی که به زمان اشتراک اضافه شد، بیشتر برای اعضای جدیدی در نظر گرفته شد که تازه به گروه ملحق شده بودند و نیاز بود که آموزش‌ها رو یاد بگیرند. در این فرصت چندروزه، میتونید تمام موارد مهم رو کامل یاد بگیرید و از تمام خدمات ربات نهایت استفاده رو ببرید.\n\nاما برای دوستانی که اشتراکشون رو به پایان هست، با این تمدید فقط ۷ روز دیگه از اشتراکشون باقی مونده. برای این دسته از عزیزان شرایط ویژه‌ای در نظر گرفته‌ایم که جزئیاتش رو به‌زودی اعلام خواهیم کرد. بعد از انتشار جزئیات، میتونید با خیال راحت و در قالب شرایط ویژه، اشتراکتون رو تمدید کنید.",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 0,
+      "length": 107
+    },
+    {
+      "_": "MessageEntityMention",
+      "offset": 107,
+      "length": 13
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 107,
+      "length": 13
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 120,
+      "length": 60
+    }
+  ],
+  "views": 623,
+  "forwards": 0,
+  "replies": null,
+  "edit_date": "2025-07-31T15:31:13+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 50,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "👍"
+        },
+        "count": 4,
+        "chosen_order": null
+      },
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "🐳"
+        },
+        "count": 2,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:37:10.100620+00:00",
+  "event_type": "after_23-42"
+}

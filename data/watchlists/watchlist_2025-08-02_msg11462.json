@@ -1,0 +1,248 @@
+{
+  "tokens": [
+    {
+      "token": "ANI",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "KORI",
+      "risk_level": "low",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TROLL",
+      "risk_level": "low",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "medium",
+      "tags": [
+        "✅300%"
+      ],
+      "link": null
+    },
+    {
+      "token": "BUNDLE",
+      "risk_level": "medium",
+      "tags": [
+        "✅50%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BUCKY",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%"
+      ],
+      "link": null
+    },
+    {
+      "token": "COMET",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "LMEOW",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MEMECOIN",
+      "risk_level": "medium",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TOKABU",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "VALENTINE",
+      "risk_level": "medium",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WATER",
+      "risk_level": "high",
+      "tags": [
+        "✅400%"
+      ],
+      "link": null
+    },
+    {
+      "token": "IMAGINE",
+      "risk_level": "high",
+      "tags": [
+        "✅200%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "CULT",
+      "risk_level": "high",
+      "tags": [
+        "✅100%",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "MCAP",
+      "risk_level": "high",
+      "tags": [
+        "✅100%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "DETECTIVE",
+      "risk_level": "high",
+      "tags": [
+        "✅50%"
+      ],
+      "link": null
+    },
+    {
+      "token": "GENES",
+      "risk_level": "high",
+      "tags": [
+        "✅50%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "RUGPROOF",
+      "risk_level": "high",
+      "tags": [
+        "✅50%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "PHI",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "NOTHING",
+      "risk_level": "high",
+      "tags": [
+        "✅20%",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BAGLESS",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "BONKYO",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "GPT5",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "HELPFUL",
+      "risk_level": "high",
+      "tags": [],
+      "link": null
+    },
+    {
+      "token": "MONKEY",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "SSX",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TROLLHOUSE",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    },
+    {
+      "token": "WHATRR",
+      "risk_level": "high",
+      "tags": [
+        "❗️"
+      ],
+      "link": null
+    },
+    {
+      "token": "TISM",
+      "risk_level": "high",
+      "tags": [
+        "❗️",
+        "⚠️"
+      ],
+      "link": null
+    }
+  ],
+  "date": "2025-08-02",
+  "source_msg_id": 11462
+}

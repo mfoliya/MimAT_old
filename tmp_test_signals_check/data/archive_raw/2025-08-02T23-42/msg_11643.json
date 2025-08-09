@@ -1,0 +1,105 @@
+{
+  "_": "Message",
+  "id": 11643,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-03T20:18:37+00:00",
+  "message": "🟡 سطح ریسک: متوسط\n▫️ نماد: #Valentine\n\n🔖 اطلاعات مهم:\n\n🏷️ قیمت: 0.00643\n🔗 شبکه: solana\n🕰️ سن: 18 روز\n📊 مارکت‌کپ: نامشخص\n🏦 شاخص نامشخص :FDV\n💧 نقدینگی: $449.30K\n💰 حجم روزانه: $6.55M\n🏛️ صرافی: Raydium CPMM\n📈 تغییرات قیمتی:\n🟩 ۲۴ ساعت: %63.542 +\n🟥 ۶ ساعت: %12.150 -\n🟥 ۱ ساعت: %2.637 -\n🟥 ۵ دقیقه: %0.317 -\n\n\n📄 آدرس کانترکت:\n9GtvcnDUvGsuibktxiMjLQ2yyBq5akUahuBs8yANbonk\n\n📌 چارت و جزئیات (کلیک و مشاهده)\n📊 معامله در GMGN (کلیک و مشاهده)",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": null,
+  "media": null,
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityBold",
+      "offset": 3,
+      "length": 8
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 22,
+      "length": 4
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 28,
+      "length": 10
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 43,
+      "length": 11
+    },
+    {
+      "_": "MessageEntityBlockquote",
+      "offset": 56,
+      "length": 259
+    },
+    {
+      "_": "MessageEntityBold",
+      "offset": 320,
+      "length": 12
+    },
+    {
+      "_": "MessageEntityCode",
+      "offset": 334,
+      "length": 44
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 383,
+      "length": 29,
+      "url": "https://dexscreener.com/solana/44goD5iUuiUK5xuGHDnW4jPHehADwtYnxr8qxGi2XYsR"
+    },
+    {
+      "_": "MessageEntityTextUrl",
+      "offset": 416,
+      "length": 30,
+      "url": "https://gmgn.ai/sol/token/rGXSM6Ug_9GtvcnDUvGsuibktxiMjLQ2yyBq5akUahuBs8yANbonk"
+    }
+  ],
+  "views": 253,
+  "forwards": 2,
+  "replies": null,
+  "edit_date": "2025-08-03T20:19:03+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 3,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:31.870449+00:00",
+  "event_type": "after_23-42"
+}

@@ -1,14 +1,14 @@
 """
 🧪 تست: test_message_classifier.py
-📌 وظیفه: تست ماژول message_classifier.py برای طبقه‌بندی پیام‌ها
+📌 وظیفه: تست ماژول message_classifier.py
 """
 
 from utils.message_classifier import classify_message
 
-# تست 1: پیام واچ‌لیست
+# تست 1: پیام واچ‌لیست (پین‌شده)
 text1 = "🔍 واچ‌لیست امروز (چهارشنبه 15 مرداد)"
 expected1 = "watchlist"
-assert classify_message(text1) == expected1
+assert classify_message(text1, is_pinned=True) == expected1
 print(f"✅ تست 1: {expected1} ← OK")
 
 # تست 2: پیام تحلیل توکن
@@ -23,13 +23,13 @@ expected3 = "pump_signal"
 assert classify_message(text3) == expected3
 print(f"✅ تست 3: {expected3} ← OK")
 
-# تست 4: گزارش پامپ
-text4 = "#BOSS\nقیمت اولیه: 0.00169\nقیمت الان: 0.00221\n🔥 پامپ: %20 + \n⏰ مدت: 5h 1m 3s"
+# تست 4: گزارش پامپ (ریپلای به سیگنال)
+text4 = "#BOSS\nقیمت اولیه: 0.00169\nقیمت الان: 0.00221"
 expected4 = "pump_report"
-assert classify_message(text4) == expected4
+assert classify_message(text4, reply_to_signal=True) == expected4
 print(f"✅ تست 4: {expected4} ← OK")
 
-# تست 5: گزارش واچ‌لیست (نیاز به reply_to_pinned=True)
+# تست 5: گزارش واچ‌لیست (ریپلای به پین‌شده)
 text5 = "🎯 فرصت‌های سودده واچ‌لیست\n#LIZARD 100%\nTOTAL: 720%"
 expected5 = "watchlist_report"
 assert classify_message(text5, reply_to_pinned=True) == expected5

@@ -1,0 +1,147 @@
+{
+  "_": "Message",
+  "id": 11526,
+  "peer_id": {
+    "_": "PeerChannel",
+    "channel_id": 2353490079
+  },
+  "date": "2025-08-02T15:30:33+00:00",
+  "message": "#تحلیل #Cult\n\n⚪️این میم کوین روند صعودیش رو با شکست سقف قبلی قدرتمند تر کرده و اگه بالای این مقاومت تثبیت بده میتونه رشد خوبی داشته باشه.",
+  "out": false,
+  "mentioned": false,
+  "media_unread": false,
+  "silent": false,
+  "post": true,
+  "from_scheduled": false,
+  "legacy": false,
+  "edit_hide": true,
+  "pinned": false,
+  "noforwards": false,
+  "invert_media": false,
+  "from_id": null,
+  "saved_peer_id": null,
+  "fwd_from": null,
+  "via_bot_id": null,
+  "reply_to": {
+    "_": "MessageReplyHeader",
+    "reply_to_scheduled": false,
+    "forum_topic": false,
+    "quote": false,
+    "reply_to_msg_id": 11520,
+    "reply_to_peer_id": null,
+    "reply_from": null,
+    "reply_media": null,
+    "reply_to_top_id": null,
+    "quote_text": null,
+    "quote_entities": [],
+    "quote_offset": null
+  },
+  "media": {
+    "_": "MessageMediaPhoto",
+    "spoiler": false,
+    "photo": {
+      "_": "Photo",
+      "id": 5796342139192461982,
+      "access_hash": -7805105790777496204,
+      "file_reference": "<bytes removed>",
+      "date": "2025-08-02T15:30:33+00:00",
+      "sizes": [
+        {
+          "_": "PhotoStrippedSize",
+          "type": "i",
+          "bytes": "<bytes removed>"
+        },
+        {
+          "_": "PhotoSize",
+          "type": "m",
+          "w": 156,
+          "h": 320,
+          "size": 12476
+        },
+        {
+          "_": "PhotoSize",
+          "type": "x",
+          "w": 390,
+          "h": 800,
+          "size": 44532
+        },
+        {
+          "_": "PhotoSize",
+          "type": "y",
+          "w": 624,
+          "h": 1280,
+          "size": 82090
+        },
+        {
+          "_": "PhotoSizeProgressive",
+          "type": "w",
+          "w": 998,
+          "h": 2048,
+          "sizes": [
+            16753,
+            40059,
+            70997,
+            96430,
+            143618
+          ]
+        }
+      ],
+      "dc_id": 4,
+      "has_stickers": false,
+      "video_sizes": []
+    },
+    "ttl_seconds": null
+  },
+  "reply_markup": null,
+  "entities": [
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 0,
+      "length": 6
+    },
+    {
+      "_": "MessageEntityHashtag",
+      "offset": 7,
+      "length": 5
+    },
+    {
+      "_": "MessageEntityCustomEmoji",
+      "offset": 14,
+      "length": 2,
+      "document_id": 5123344136665039833
+    }
+  ],
+  "views": 457,
+  "forwards": 4,
+  "replies": null,
+  "edit_date": "2025-08-02T15:32:38+00:00",
+  "post_author": null,
+  "grouped_id": null,
+  "reactions": {
+    "_": "MessageReactions",
+    "results": [
+      {
+        "_": "ReactionCount",
+        "reaction": {
+          "_": "ReactionEmoji",
+          "emoticon": "❤"
+        },
+        "count": 12,
+        "chosen_order": null
+      }
+    ],
+    "min": false,
+    "can_see_list": false,
+    "reactions_as_tags": false,
+    "recent_reactions": []
+  },
+  "restriction_reason": [],
+  "ttl_period": null,
+  "fetched_at": "2025-08-04T06:36:36.030041+00:00",
+  "event_type": "after_23-42",
+  "reply_to_message": {
+    "_": "MessageEmpty",
+    "id": 11520,
+    "peer_id": null
+  }
+}
